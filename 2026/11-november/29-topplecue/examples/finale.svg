@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 678" width="960" height="678" font-family="Georgia, 'Times New Roman', serif">
+<rect width="100%" height="100%" fill="#fbf7ef"/>
+<text x="40" y="44" font-size="26" fill="#1c1917">Topplecue</text>
+<text x="40" y="68" font-size="14" fill="#57534e">379 dominoes · last falls at 5.37 s · every cue within ±0.020 s · worst miss 0.0198 s · tightest possible 0.0002 s</text>
+<line x1="190.0" y1="84.0" x2="190.0" y2="296.0" stroke="#e7e0d2"/>
+<text x="190.0" y="314.0" font-size="11" fill="#78716c" text-anchor="middle">0.0 s</text>
+<line x1="318.3" y1="84.0" x2="318.3" y2="296.0" stroke="#e7e0d2"/>
+<text x="318.3" y="314.0" font-size="11" fill="#78716c" text-anchor="middle">1.0 s</text>
+<line x1="446.6" y1="84.0" x2="446.6" y2="296.0" stroke="#e7e0d2"/>
+<text x="446.6" y="314.0" font-size="11" fill="#78716c" text-anchor="middle">2.0 s</text>
+<line x1="575.0" y1="84.0" x2="575.0" y2="296.0" stroke="#e7e0d2"/>
+<text x="575.0" y="314.0" font-size="11" fill="#78716c" text-anchor="middle">3.0 s</text>
+<line x1="703.3" y1="84.0" x2="703.3" y2="296.0" stroke="#e7e0d2"/>
+<text x="703.3" y="314.0" font-size="11" fill="#78716c" text-anchor="middle">4.0 s</text>
+<line x1="831.6" y1="84.0" x2="831.6" y2="296.0" stroke="#e7e0d2"/>
+<text x="831.6" y="314.0" font-size="11" fill="#78716c" text-anchor="middle">5.0 s</text>
+<text x="40.0" y="109.0" font-size="13" fill="#292524">trunk</text>
+<rect x="190.0" y="97.0" width="277.3" height="16" rx="3" fill="#c2410c" opacity="0.85"/>
+<rect x="200.6" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 201.6 105.0)"/>
+<rect x="223.7" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 224.7 105.0)"/>
+<rect x="246.8" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 247.8 105.0)"/>
+<rect x="269.9" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 270.9 105.0)"/>
+<rect x="293.0" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 294.0 105.0)"/>
+<rect x="316.1" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 317.1 105.0)"/>
+<rect x="339.2" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 340.2 105.0)"/>
+<rect x="362.3" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 363.3 105.0)"/>
+<rect x="385.4" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 386.4 105.0)"/>
+<rect x="408.5" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 409.5 105.0)"/>
+<rect x="431.6" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 432.6 105.0)"/>
+<rect x="454.7" y="100.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 455.7 105.0)"/>
+<text x="475.3" y="109.0" font-size="10" fill="#57534e">100 @ 2.40 cm</text>
+<text x="54.0" y="143.0" font-size="13" fill="#292524">fork-a</text>
+<rect x="467.3" y="131.0" width="124.7" height="16" rx="3" fill="#0f766e" opacity="0.85"/>
+<rect x="476.7" y="134.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 477.7 139.0)"/>
+<rect x="497.4" y="134.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 498.4 139.0)"/>
+<rect x="518.2" y="134.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 519.2 139.0)"/>
+<rect x="539.0" y="134.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 540.0 139.0)"/>
+<rect x="559.8" y="134.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 560.8 139.0)"/>
+<rect x="580.6" y="134.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 581.6 139.0)"/>
+<text x="600.0" y="143.0" font-size="10" fill="#57534e">50 @ 2.40 cm</text>
+<text x="68.0" y="177.0" font-size="13" fill="#292524">heart</text>
+<rect x="592.0" y="165.0" width="152.3" height="16" rx="3" fill="#7c3aed" opacity="0.85"/>
+<rect x="600.5" y="168.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 601.5 173.0)"/>
+<rect x="619.5" y="168.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 620.5 173.0)"/>
+<rect x="638.6" y="168.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 639.6 173.0)"/>
+<rect x="657.6" y="168.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 658.6 173.0)"/>
+<rect x="676.7" y="168.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 677.7 173.0)"/>
+<rect x="695.7" y="168.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 696.7 173.0)"/>
+<rect x="714.8" y="168.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 715.8 173.0)"/>
+<rect x="733.8" y="168.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 734.8 173.0)"/>
+<path d="M741.8 166.0 l6 7 l-6 7 l-6 -7 z" fill="#1c1917"/>
+<text x="758.3" y="177.0" font-size="10" fill="#57534e">69 @ 2.17 cm</text>
+<text x="68.0" y="211.0" font-size="13" fill="#292524">star</text>
+<rect x="592.0" y="199.0" width="147.4" height="16" rx="3" fill="#b45309" opacity="0.85"/>
+<rect x="605.7" y="202.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 606.7 207.0)"/>
+<rect x="635.2" y="202.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 636.2 207.0)"/>
+<rect x="664.7" y="202.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 665.7 207.0)"/>
+<rect x="694.2" y="202.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 695.2 207.0)"/>
+<rect x="723.7" y="202.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 724.7 207.0)"/>
+<path d="M741.8 200.0 l6 7 l-6 7 l-6 -7 z" fill="#1c1917"/>
+<text x="753.4" y="211.0" font-size="10" fill="#57534e">45 @ 3.00 cm</text>
+<text x="54.0" y="245.0" font-size="13" fill="#292524">spiral</text>
+<rect x="467.3" y="233.0" width="349.1" height="16" rx="3" fill="#1d4ed8" opacity="0.85"/>
+<rect x="482.1" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 483.1 241.0)"/>
+<rect x="513.9" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 514.9 241.0)"/>
+<rect x="545.6" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 546.6 241.0)"/>
+<rect x="577.3" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 578.3 241.0)"/>
+<rect x="609.1" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 610.1 241.0)"/>
+<rect x="640.8" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 641.8 241.0)"/>
+<rect x="672.5" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 673.5 241.0)"/>
+<rect x="704.2" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 705.2 241.0)"/>
+<rect x="736.0" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 737.0 241.0)"/>
+<rect x="767.7" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 768.7 241.0)"/>
+<rect x="799.4" y="236.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 800.4 241.0)"/>
+<path d="M818.8 234.0 l6 7 l-6 7 l-6 -7 z" fill="#1c1917"/>
+<text x="830.3" y="245.0" font-size="10" fill="#57534e">90 @ 3.44 cm</text>
+<text x="68.0" y="279.0" font-size="13" fill="#292524">spiral-tail</text>
+<rect x="816.3" y="267.0" width="62.4" height="16" rx="3" fill="#be185d" opacity="0.85"/>
+<rect x="825.7" y="270.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 826.7 275.0)"/>
+<rect x="846.5" y="270.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 847.5 275.0)"/>
+<rect x="867.3" y="270.0" width="2" height="10" fill="#fbf7ef" opacity="0.7" transform="rotate(18 868.3 275.0)"/>
+<text x="808.3" y="279.0" font-size="10" fill="#57534e" text-anchor="end">25 @ 2.40 cm</text>
+<text x="40" y="354.0" font-size="16" fill="#1c1917">Wave speed by pitch</text>
+<text x="40" y="372.0" font-size="11" fill="#78716c">closer dominoes carry the wave faster</text>
+<rect x="190" y="388.0" width="730.0" height="220" fill="none" stroke="#d6cfc0"/>
+<path d="M190.0 411.9 L199.1 417.9 L208.2 423.5 L217.4 428.9 L226.5 434.0 L235.6 438.8 L244.8 443.4 L253.9 447.7 L263.0 451.9 L272.1 455.8 L281.2 459.6 L290.4 463.3 L299.5 466.8 L308.6 470.1 L317.8 473.3 L326.9 476.4 L336.0 479.4 L345.1 482.3 L354.2 485.1 L363.4 487.9 L372.5 490.5 L381.6 493.0 L390.8 495.5 L399.9 498.0 L409.0 500.3 L418.1 502.6 L427.2 504.9 L436.4 507.1 L445.5 509.2 L454.6 511.4 L463.8 513.4 L472.9 515.5 L482.0 517.4 L491.1 519.4 L500.2 521.3 L509.4 523.2 L518.5 525.1 L527.6 527.0 L536.8 528.8 L545.9 530.6 L555.0 532.3 L564.1 534.1 L573.2 535.8 L582.4 537.5 L591.5 539.2 L600.6 540.9 L609.8 542.6 L618.9 544.2 L628.0 545.8 L637.1 547.4 L646.2 549.0 L655.4 550.6 L664.5 552.2 L673.6 553.7 L682.7 555.2 L691.9 556.8 L701.0 558.3 L710.1 559.7 L719.3 561.2 L728.4 562.7 L737.5 564.1 L746.6 565.5 L755.7 566.9 L764.9 568.3 L774.0 569.6 L783.1 571.0 L792.3 572.3 L801.4 573.6 L810.5 574.9 L819.6 576.2 L828.7 577.4 L837.9 578.7 L847.0 579.9 L856.1 581.1 L865.3 582.3 L874.4 583.5 L883.5 584.7 L892.6 585.9 L901.8 587.1 L910.9 588.3 L920.0 589.5" fill="none" stroke="#1c1917" stroke-width="2"/>
+<circle cx="391.4" cy="495.7" r="5" fill="#c2410c"/>
+<circle cx="391.4" cy="495.7" r="5" fill="#0f766e"/>
+<circle cx="334.5" cy="478.9" r="5" fill="#7c3aed"/>
+<circle cx="542.4" cy="529.9" r="5" fill="#b45309"/>
+<circle cx="654.3" cy="550.4" r="5" fill="#1d4ed8"/>
+<circle cx="391.4" cy="495.7" r="5" fill="#be185d"/>
+<text x="182.0" y="612.0" font-size="11" fill="#78716c" text-anchor="end">1.04 m/s</text>
+<text x="190.0" y="626.0" font-size="11" fill="#78716c" text-anchor="middle">1.60 cm</text>
+<text x="182.0" y="557.0" font-size="11" fill="#78716c" text-anchor="end">1.14 m/s</text>
+<text x="372.5" y="626.0" font-size="11" fill="#78716c" text-anchor="middle">2.33 cm</text>
+<text x="182.0" y="502.0" font-size="11" fill="#78716c" text-anchor="end">1.23 m/s</text>
+<text x="555.0" y="626.0" font-size="11" fill="#78716c" text-anchor="middle">3.05 cm</text>
+<text x="182.0" y="447.0" font-size="11" fill="#78716c" text-anchor="end">1.33 m/s</text>
+<text x="737.5" y="626.0" font-size="11" fill="#78716c" text-anchor="middle">3.77 cm</text>
+<text x="182.0" y="392.0" font-size="11" fill="#78716c" text-anchor="end">1.42 m/s</text>
+<text x="920.0" y="626.0" font-size="11" fill="#78716c" text-anchor="middle">4.50 cm</text>
+<text x="555.0" y="648.0" font-size="12" fill="#57534e" text-anchor="middle">pitch (front to front)</text>
+</svg>

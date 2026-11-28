@@ -1,0 +1,12 @@
+# A birthday run: one push, three branches that must land on the music.
+domino 4.8 0.75          # standard 48 x 24 x 7.5 mm dominoes
+pitch 1.6 4.5 2.4        # smallest, largest, preferred pitch (cm)
+push 4                   # a firm finger flick, rad/s
+tolerance 0.02           # seconds either side of each cue
+
+segment trunk - 240
+segment fork-a trunk 120
+segment heart fork-a 150 cue 4.3
+segment star fork-a 135 cue 4.3
+segment spiral trunk 310 cue 4.9
+segment spiral-tail spiral 60

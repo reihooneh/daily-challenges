@@ -1,0 +1,17 @@
+[package]
+name = "topplecue"
+version = "1.0.0"
+edition = "2021"
+description = "Times a domino run so every branch's finale falls on its cue"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true
+
+[profile.test]
+opt-level = 2
+
+[lints.rust]
+unsafe_code = "forbid"
