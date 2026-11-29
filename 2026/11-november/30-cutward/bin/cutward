@@ -1,0 +1,11 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// cutward: where to start a tile grid so no piece against a wall is a sliver.
+foreach (['Room', 'Optimizer', 'Layout', 'Planner', 'Report', 'Cli'] as $file) {
+    require_once __DIR__ . "/../src/$file.php";
+}
+
+exit(Cutward\Cli::run(array_slice($argv, 1), STDIN, STDOUT, STDERR));

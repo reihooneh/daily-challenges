@@ -1,0 +1,8 @@
+# Open kitchen and dining, L-shaped, with an island bench.
+name Kitchen and dining
+tile 450 450
+grout 2
+bond stack
+min-cut 100
+room 0 0, 5230 0, 5230 2980, 3140 2980, 3140 4270, 0 4270
+obstacle Island 1710 1290 3925 2210

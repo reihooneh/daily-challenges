@@ -1,0 +1,8 @@
+# A long, narrow hall: plank tiles in a third bond.
+name Hallway
+tile 1200 200
+grout 2
+bond third
+min-cut 60
+orientation as-given
+room 0 0, 6420 0, 6420 1130, 0 1130

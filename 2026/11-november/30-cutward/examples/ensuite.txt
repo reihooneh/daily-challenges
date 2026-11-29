@@ -1,0 +1,9 @@
+# An ensuite with a shower recess off one end and a vanity on the back wall.
+name Ensuite
+tile 600 300
+grout 3
+bond half
+min-cut 75
+room 0 0, 2370 0, 2370 1620, 1450 1620, 1450 2510, 0 2510
+obstacle Vanity 0 1880 1450 2510
+obstacle Toilet 1650 1120 2370 1620
