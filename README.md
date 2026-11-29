@@ -2,12 +2,13 @@
 
 Small, complete projects, each exploring a different language or corner of computer science. Every project has its own folder with a README, a `HOW-IT-WORKS.md` walkthrough, source code and tests.
 
-**Projects:** 76 · **Languages so far:** Bash, C, C++, Go, Java, JavaScript, Lua, Perl, PHP, Python, Ruby, Rust, TypeScript
+**Projects:** 77 · **Languages so far:** Bash, C, C++, Go, Java, JavaScript, Lua, Perl, PHP, Python, Ruby, Rust, TypeScript
 
 ## November 2026
 
 | Day | Project | What it does | Language | Field |
 |---|---|---|---|---|
+| 30 | [**Cutward**](2026/11-november/30-cutward/) | Finds where to start a tile grid so no piece against a wall is a sliver: each wall's cut is a sawtooth in the grid offset, and the best start is found exactly from the breakpoints and crossings of their lower envelope (running bonds split into cells where the rows each wall meets stay fixed), checked against grid search. Then it clips every tile against the room and obstacles, writes a cut list and an HTML report with both plans and a map of every possible start | PHP | Floor tiling / lower envelopes and modular offsets |
 | 29 | [**Topplecue**](2026/11-november/29-topplecue/) | Times a domino run so every branch's finale falls on its cue: the leaning train of dominoes simulated as one rigid-body degree of freedom (energy between impacts, plastic impacts as Carnot projections, checked against RK4), then exact backward sets of reachable times choose how many dominoes go in each segment, with bisection for the tightest possible timing. Draws an SVG timeline and wave-speed curve | Rust | Domino toppling / constrained rigid-body dynamics and reachability |
 | 28 | [**Farswell**](2026/11-november/28-farswell/) | Reads a swell backwards: from the falling periods buoys report, a robust line through frequency against time gives each buoy its distance to the storm and when it blew, great-circle trilateration (nudged by swell direction, warning about mirror-image fits) puts the storm on a text map, and a bootstrap gives error bars for when each period reaches your beach | Perl | Surfing / wave dispersion and robust regression |
 | 27 | [**Henlight**](2026/11-november/27-henlight/) | Plans a season of hen-house lighting on a plain plug-in timer: sunrise and sunset from the NOAA formulas on the wall clock (daylight saving included), a gentle ramp up to 14 hours, morning-only light, and the fewest pin changes by a provably optimal greedy, checked against dynamic programming | TypeScript | Backyard poultry / interval covering |
