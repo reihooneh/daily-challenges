@@ -1,0 +1,23 @@
+[project]
+name = "knifezone"
+version = "1.0.0"
+description = "Reads a telescope mirror through a Foucault knife edge, judges the star image with error bars, and plans the polishing strokes that fix it"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["numpy==2.5.3"]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[project.scripts]
+knifezone = "knifezone.cli:main"
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "I", "S", "PL", "RUF"]
+ignore = ["S101", "PLR2004", "PLR0912", "PLR0915", "PLR0913", "PLR0911", "RUF001", "RUF002", "RUF003", "PLR0917"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
