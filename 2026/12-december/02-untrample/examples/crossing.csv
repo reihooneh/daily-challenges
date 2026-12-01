@@ -1,0 +1,11 @@
+# Eight prints, no headings: two walkers cross near the middle and one
+# print could belong to either. Small enough to enumerate exactly.
+id,x,y,length,width,heading,side
+a1,0.00,0.00,0.30,,,
+a2,0.12,1.00,0.30,,,
+a3,0.00,2.02,0.31,,,
+a4,0.13,3.01,0.30,,,
+b1,-1.45,1.10,0.29,,,
+b2,-0.48,1.45,0.29,,,
+x1,0.55,1.62,0.30,,,
+b4,1.50,1.95,0.29,,,

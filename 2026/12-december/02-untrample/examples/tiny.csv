@@ -1,0 +1,9 @@
+# Seven prints: two short crossing trackways and a stray, small enough to enumerate exactly
+id,x,y,length,width,heading,side
+a1,0.00,0.00,0.30,0.22,0,
+a2,0.10,1.05,0.31,0.22,2,
+a3,0.00,2.10,0.30,0.21,358,
+a4,0.12,3.12,0.30,0.22,1,
+b1,-1.00,1.60,0.26,0.19,88,
+b2,0.05,1.52,0.27,0.20,92,
+b3,1.02,1.63,0.26,0.19,90,
