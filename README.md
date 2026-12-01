@@ -2,12 +2,13 @@
 
 Small, complete projects, each exploring a different language or corner of computer science. Every project has its own folder with a README, a `HOW-IT-WORKS.md` walkthrough, source code and tests.
 
-**Projects:** 78 · **Languages so far:** Bash, C, C++, Go, Java, JavaScript, Lua, Perl, PHP, Python, Ruby, Rust, TypeScript
+**Projects:** 79 · **Languages so far:** Bash, C, C++, Go, Java, JavaScript, Lua, Perl, PHP, Python, Ruby, Rust, TypeScript
 
 ## December 2026
 
 | Day | Project | What it does | Language | Field |
 |---|---|---|---|---|
+| 02 | [**Untrample**](2026/12-december/02-untrample/) | Sorts a trampled tracksite back into trackways: a trackway energy (pace in foot lengths, matching sizes, toes along the step, smooth paces and turns, missing prints at a price, a penalty for jumping over a print that fits between), a Hungarian-algorithm start, then Markov chain Monte Carlo data association with annealing and whole-trackway reversals for the best answer and the probability of every link (checked against exact enumeration of every path cover), an empirical-Bayes refit, and speeds by Alexander's formula with 90 % intervals that include which prints belong together. Draws a PNG map with its own DEFLATE encoder | C | Ichnology / multi-target data association and MCMC |
 | 01 | [**Knifezone**](2026/12-december/01-knifezone/) | Reads a telescope mirror through a Foucault knife edge: exact zonal reduction from the conic's normal intercepts to the shape of the glass, a Gauss-Newton conic fit with error bars, the star image and Strehl ratio from a Hankel transform at best focus, a bootstrap over reading sets, and the minutes of each polishing stroke that bring it in (Preston-equation footprints solved by non-negative least squares, checked against exhaustive search), then measures your real removal rate after a session. Text charts and an SVG test card | Python | Telescope making / optical testing, diffraction and constrained least squares |
 
 ## November 2026
