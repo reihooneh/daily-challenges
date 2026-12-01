@@ -1,0 +1,5 @@
+untrample
+tests/run
+tests/*.png
+tests/tmp_*
+*.o
