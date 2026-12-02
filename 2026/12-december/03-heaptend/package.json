@@ -1,0 +1,10 @@
+{
+  "name": "heaptend",
+  "version": "1.0.0",
+  "description": "Reads a compost windrow's probe log with a particle filter over a 2D heat, oxygen and decay model, then plans the turns that pasteurise the whole mass",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "heaptend": "src/cli.js" },
+  "scripts": { "test": "node --test tests/*.test.js", "bench": "node bench/bench.js" },
+  "engines": { "node": ">=20" }
+}
