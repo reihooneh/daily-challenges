@@ -284,7 +284,7 @@ export function fitPile(model, log, opts = {}) {
     summary[nm] = { q05, q50, q95, best: fromTheta(best.theta)[nm] };
   }
   return {
-    params: summary, best: fromTheta(best.theta), draws, ess: is.ess,
+    params: summary, best: fromTheta(best.theta), draws, drawn: samples, ess: is.ess,
     sigmaHat, rho, kappa, cov, vigourSdLog: Math.sqrt(vigourVar), objective: best.f, lmIters, sims: simCount,
     bands, steps, dtH, grid, probeCells, turns, tEnd: steps * dtH, rng,
     rmse: Math.sqrt(r.reduce((s, v) => s + v * v, 0) / r.length),

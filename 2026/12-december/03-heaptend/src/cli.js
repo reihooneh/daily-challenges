@@ -151,7 +151,7 @@ function cmdFit(model, log, f, deadline) {
     PARAM_NAMES.map((n) => [n, PARAM_TEXT[n][0], sig(fit.params[n].best), sig(fit.params[n].q05), sig(fit.params[n].q50), sig(fit.params[n].q95), PARAM_TEXT[n][1]])));
   out.push('');
   out.push(`  Residuals: RMS ${fit.rmse.toFixed(2)} °C, robust scale ${fit.sigmaHat.toFixed(2)} °C, lag-1 autocorrelation ${fit.rho.toFixed(2)}`);
-  out.push(`  → each reading counts as ${fit.kappa.toFixed(2)} of an independent one; importance sampling kept an effective ${fit.ess.toFixed(0)} of ${fit.draws.length} draws`);
+  out.push(`  → each reading counts as ${fit.kappa.toFixed(2)} of an independent one; importance sampling kept an effective ${fit.ess.toFixed(0)} of ${fit.drawn} draws`);
   if (fit.ess < 20) out.push('  ⚠ few effective draws: the intervals may be too narrow; try --samples 600');
   out.push('');
   model.probes.forEach((_, j) => { out.push(probeChart(model, fit, j, log)); out.push(''); });
