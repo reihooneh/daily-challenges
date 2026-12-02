@@ -1,0 +1,14 @@
+{
+  "name": "Green-waste windrow, bay 3",
+  "pile": { "baseWidth": 3.0, "topWidth": 1.0, "height": 1.6, "cell": 0.1 },
+  "material": { "bulkDensity": 550, "moisture": 0.55, "volatileSolids": 0.75, "airPorosity": 0.35, "conductivity": 0.6 },
+  "site": { "ambientMean": 22, "ambientSwing": 6, "ground": 18, "surfaceH": 8, "startHour": 8 },
+  "probes": {
+    "core": { "x": 0.0, "y": 0.6 },
+    "shoulder": { "x": 0.7, "y": 0.9 },
+    "toe": { "x": 1.15, "y": 0.25 }
+  },
+  "truth": { "kmax": 0.15, "vent": 15, "dOx": 0.0003, "degradable": 0.45 },
+  "turns": [96],
+  "fit": { "samples": 200, "obsSd": 1.0, "seed": 7 }
+}
