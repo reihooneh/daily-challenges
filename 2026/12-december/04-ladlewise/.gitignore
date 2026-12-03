@@ -1,0 +1,4 @@
+*.svg
+*.png
+/tmp/
+.DS_Store
