@@ -1,0 +1,31 @@
+# A winter dawn task near Canberra. Reports from a pilot balloon (pibal) at launch and from
+# two balloons already airborne. Heights are metres above the launch field.
+name      Dawn task, Yarralumla
+ground    580
+surface_temp 4
+qnh       1021
+duration  60
+target    14000 7000
+radius    150
+mode      final
+floor     100
+ceiling   1500
+segment   5
+obs_noise 0.6
+balloon   volume=3400 envelope=125 basket=190 crew=5x80 fuel=80 burner=3.0
+
+obs t=-10 h=10   dir=140 speed=2.0
+obs t=-10 h=150  dir=165 speed=3.5
+obs t=-10 h=300  dir=200 speed=4.5
+obs t=-10 h=500  dir=235 speed=6.0
+obs t=-10 h=750  dir=260 speed=7.5
+obs t=-10 h=1000 dir=285 speed=9.0
+obs t=-10 h=1400 dir=300 speed=11.0
+obs t=20  h=250  dir=195 speed=4.8
+obs t=25  h=900  dir=275 speed=8.5
+obs t=40  h=400  dir=225 speed=6.2
+
+field 13400 7600 Long paddock
+field 14900 6300 Oval
+field 11800 4200 Stud farm gate
+avoid 12600 8600 900 Horse stud
