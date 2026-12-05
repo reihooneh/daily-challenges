@@ -2,8 +2,8 @@
 -- by a propane burner and cooled through its fabric, floating in the standard atmosphere.
 --
 -- State: height z, vertical speed w, envelope air temperature Ti, position x/y and fuel. The
--- equations follow the usual lumped hot-air-balloon models (e.g. Carlson & Horn 1983 for the
--- heat balance; Stefan 1983 / Kayser's ballooning notes for buoyancy and drag):
+-- equations are a lumped model in the spirit of Carlson & Horn (1983, J. Aircraft 20(6)): one
+-- well-mixed gas volume, buoyancy, quadratic drag with added mass, and a single heat balance:
 --
 --   lift    F  = (rho_air - rho_in) V g - M g - 1/2 rho_air Cd A w|w|
 --   motion  (M + m_in + Ca rho_air V) dw/dt = F                   (Ca = 1/2, added mass)
