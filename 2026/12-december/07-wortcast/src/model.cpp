@@ -28,7 +28,7 @@ double abv_from_gravities(double og, double app_sg) {
     const double ae = plato_from_sg(app_sg);
     const double re = real_extract(oe, ae);
     const double abw = (oe - re) / (2.0665 - 0.010665 * oe);
-    return abw * app_sg / 0.794;
+    return std::max(0.0, abw * app_sg / 0.794);
 }
 
 double fg_from_refractometer(double bi, double bf, double wcf) {

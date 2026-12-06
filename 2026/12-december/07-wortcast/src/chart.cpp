@@ -23,14 +23,15 @@ Canvas::Canvas(int width, int height, double x0, double x1, double y0, double y1
       cells_(static_cast<std::size_t>(w_) * static_cast<std::size_t>(h_), " ") {}
 
 int Canvas::column(double x) const {
-    const double f = (x - x0_) / (x1_ - x0_);
-    return std::clamp(static_cast<int>(std::floor(f * (w_ - 1) + 0.5)), 0, w_ - 1);
+    // Clamp in floating point first: casting a huge double to int is undefined.
+    const double f = std::clamp((x - x0_) / (x1_ - x0_), 0.0, 1.0);
+    return static_cast<int>(std::floor(f * (w_ - 1) + 0.5));
 }
 
 int Canvas::row(double y) const {
     // Row 0 is the top.
-    const double f = (y - y0_) / (y1_ - y0_);
-    return std::clamp(h_ - 1 - static_cast<int>(std::floor(f * (h_ - 1) + 0.5)), 0, h_ - 1);
+    const double f = std::clamp((y - y0_) / (y1_ - y0_), 0.0, 1.0);
+    return h_ - 1 - static_cast<int>(std::floor(f * (h_ - 1) + 0.5));
 }
 
 void Canvas::band(double x, double ylo, double yhi, const char* glyph) {

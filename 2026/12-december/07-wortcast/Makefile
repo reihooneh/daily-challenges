@@ -16,7 +16,7 @@ tests/run_tests: $(LIB) tests/test_main.cpp $(HDRS)
 	$(CXX) -std=c++17 -Wall -Wextra -Wpedantic -Werror $(SAN) -Isrc $(LIB) tests/test_main.cpp -o $@
 
 test: tests/run_tests wortcast
-	./tests/run_tests
+	UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 ./tests/run_tests
 	./tests/cli.sh
 
 lint:
