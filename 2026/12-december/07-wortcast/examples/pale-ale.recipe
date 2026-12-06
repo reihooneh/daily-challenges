@@ -1,0 +1,17 @@
+# American pale ale, 20 L, US-05 style dry yeast
+og            = 1.052
+volume_l      = 20
+pitch_gpl     = 0.5      # 11.5 g sachet in 23 L is about 0.5 g/L
+attenuation   = 0.77     # the yeast's typical apparent attenuation
+temp_min      = 15
+temp_max      = 23
+ramp_c_per_h  = 0.25
+block_hours   = 48
+blocks        = 4
+max_step_c    = 4
+ester_max     = 18       # mg/L ethyl acetate: keep it clean
+vdk_max       = 0.10     # mg/L diacetyl + precursor
+horizon_days  = 28
+ua_w_per_k    = 2.5      # fermenter in a fridge, no jacket
+chamber_min   = 1
+chamber_max   = 30
