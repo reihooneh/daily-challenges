@@ -1,0 +1,28 @@
+# The classic dart, folded from one A4 sheet of 80 gsm paper.
+name = Classic dart
+sheet = A4
+gsm = 80
+elevator = 3          # degrees of up-bend on the trailing edge
+
+surface wing
+  root_le = 0         # mm back from the nose
+  root_chord = 200
+  tip_le = 150
+  tip_chord = 50
+  semispan = 72
+  dihedral = 6
+  layers = 2.2        # average layers of paper in the wing
+  elevator = 0.15     # rear 15% of the chord can be bent up
+end
+
+ballast nose_folds    # the folded triangles packed into the nose
+  mass = 1.9          # grams
+  x = 30              # mm back from the nose
+end
+
+launch
+  speed = 7           # m/s
+  angle = 5           # degrees above level
+  aoa = 2
+  height = 1.7        # m (shoulder height)
+end

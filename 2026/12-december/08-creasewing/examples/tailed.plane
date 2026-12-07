@@ -1,0 +1,38 @@
+# A paper aeroplane with a separate tailplane cut from the sheet's spare strip.
+name = Tailed cruiser
+sheet = A4
+gsm = 80
+elevator = -1
+
+surface wing
+  root_le = 40
+  root_chord = 70
+  tip_le = 55
+  tip_chord = 50
+  semispan = 120
+  dihedral = 5
+  layers = 2
+end
+
+surface tail
+  root_le = 190
+  root_chord = 45
+  tip_le = 205
+  tip_chord = 30
+  semispan = 55
+  z = 8
+  incidence = -2
+  layers = 1
+  elevator = 0.4
+end
+
+ballast fuselage_and_clip
+  mass = 2.4
+  x = 45
+end
+
+launch
+  speed = 6
+  angle = 3
+  height = 1.7
+end

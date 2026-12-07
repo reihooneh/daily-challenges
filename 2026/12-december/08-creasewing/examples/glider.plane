@@ -1,0 +1,33 @@
+# A broad-winged glider with a paper clip on the nose.
+name = Wide glider
+sheet = A4
+gsm = 80
+elevator = 0.5
+
+surface wing
+  root_le = 30
+  root_chord = 150
+  tip_le = 75
+  tip_chord = 95
+  semispan = 105
+  dihedral = 8
+  layers = 1.4
+  elevator = 0.2
+end
+
+ballast nose_folds
+  mass = 1.3
+  x = 30
+end
+
+ballast paper_clip
+  mass = 0.9
+  x = 5
+end
+
+launch
+  speed = 5
+  angle = 0
+  aoa = 3
+  height = 1.7
+end
