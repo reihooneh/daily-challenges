@@ -1,0 +1,122 @@
+# Hoard of Veltis: tetradrachms of an invented city, made up for this example (not real coins).
+# coin  obverse(anvil) die  reverse(punch) die  [flaws seen on each die]  [weight in grams]
+V001 A01 P30 rflaws=crack-N,cud,die-break weight=16.64
+V002 A13 P05 rflaws=flaw-beak weight=16.83
+V003 A01 P22 rflaws=rim-crack,cud weight=16.79
+V004 A03 P06 rflaws=crack-N,cud weight=16.77
+V005 A14 P20 rflaws=crack-N,rim-crack weight=17.01
+V006 A15 P28 rflaws=die-break,rim-crack,cud weight=16.79
+V007 A10 P26 rflaws=die-break,flaw-beak,crack-N weight=16.79
+V008 A11 P08 rflaws=crack-N weight=16.61
+V009 A13 P29 rflaws=rim-crack,die-break,flaw-beak weight=16.68
+V010 A08 P23 rflaws=flaw-beak weight=16.93
+V011 A03 P06 rflaws=crack-N weight=16.92
+V012 A03 P02 rflaws=cud,flaw-beak,rim-crack weight=16.60
+V013 A16 P12 rflaws=crack-N,flaw-beak,cud weight=16.98
+V014 A15 P28 rflaws=die-break,rim-crack weight=16.76
+V015 A06 P12 oflaws=crack-chin rflaws=crack-N weight=16.70
+V016 A06 P19 rflaws=crack-N,rim-crack weight=16.85
+V017 A05 P14 rflaws=die-break,flaw-beak weight=16.83
+V018 A07 P04 rflaws=rim-crack weight=16.64
+V019 A04 P27 rflaws=die-break,crack-N weight=16.72
+V020 A13 P05 rflaws=flaw-beak weight=16.95
+V021 A02 P13 rflaws=crack-N,flaw-beak weight=16.86
+V022 A02 P13 rflaws=crack-N weight=16.70
+V023 A13 P05 rflaws=flaw-beak weight=17.00
+V024 A03 P06 rflaws=crack-N weight=16.70
+V025 A08 P05 rflaws=flaw-beak,die-break,cud weight=16.52
+V026 A03 P06 rflaws=crack-N,cud weight=16.87
+V027 A05 P14 rflaws=die-break,flaw-beak weight=16.62
+V028 A06 P12 oflaws=crack-chin rflaws=crack-N,flaw-beak weight=17.02
+V029 A15 P28 rflaws=die-break weight=16.77
+V030 A09 P10 rflaws=flaw-beak,cud,crack-N weight=16.89
+V031 A11 P08 weight=16.83
+V032 A13 P10 rflaws=flaw-beak,cud,crack-N weight=16.91
+V033 A16 P10 rflaws=flaw-beak,cud weight=16.82
+V034 A11 P01 rflaws=crack-N weight=16.86
+V035 A05 P24 rflaws=die-break,flaw-beak weight=16.94
+V036 A11 P01 rflaws=crack-N,die-break weight=16.75
+V037 A16 P10 weight=16.75
+V038 A09 P10 rflaws=flaw-beak,cud,crack-N weight=16.91
+V039 A02 P13 rflaws=crack-N,flaw-beak,cud weight=16.99
+V040 A06 P12 oflaws=crack-chin rflaws=crack-N weight=16.68
+V041 A14 P20 rflaws=crack-N,rim-crack,flaw-beak weight=16.75
+V042 A08 P23 weight=16.78
+V043 A12 P23 oflaws=blob-eye rflaws=flaw-beak,die-break,crack-N weight=16.66
+V044 A12 P23 rflaws=flaw-beak,die-break weight=16.84
+V045 A06 P12 oflaws=crack-chin rflaws=crack-N weight=17.01
+V046 A06 P19 rflaws=crack-N weight=16.82
+V047 A05 P17 rflaws=rim-crack weight=16.90
+V048 A16 P10 weight=16.83
+V049 A05 P14 rflaws=die-break,flaw-beak,rim-crack weight=16.88
+V050 A05 P07 rflaws=flaw-beak weight=16.95
+V051 A15 P28 rflaws=die-break weight=16.82
+V052 A04 P15 rflaws=cud,rim-crack weight=16.63
+V053 A14 P26 weight=16.81
+V054 A16 P18 rflaws=die-break,crack-N weight=16.76
+V055 A15 P28 rflaws=die-break weight=16.91
+V056 A09 P29 weight=16.77
+V057 A05 P02 rflaws=cud,flaw-beak weight=16.65
+V058 A03 P06 rflaws=crack-N,cud,die-break weight=16.79
+V059 A11 P01 rflaws=crack-N,die-break,rim-crack weight=16.86
+V060 A01 P30 rflaws=crack-N weight=16.73
+V061 A04 P15 rflaws=cud,rim-crack,crack-N weight=16.81
+V062 A13 P05 weight=17.19
+V063 A01 P30 rflaws=crack-N,cud weight=16.83
+V064 A11 P08 rflaws=crack-N weight=16.70
+V065 A09 P10 rflaws=flaw-beak,cud,crack-N weight=16.73
+V066 A09 P10 rflaws=flaw-beak,cud,crack-N weight=16.94
+V067 A15 P28 rflaws=die-break weight=16.73
+V068 A02 P13 rflaws=crack-N,flaw-beak weight=16.77
+V069 A09 P10 rflaws=flaw-beak,cud,crack-N weight=16.80
+V070 A03 P06 rflaws=crack-N weight=16.84
+V071 A03 P06 weight=16.77
+V072 A04 P15 rflaws=cud,rim-crack weight=16.91
+V073 A16 P18 rflaws=die-break,crack-N weight=16.83
+V074 A07 P28 rflaws=die-break,rim-crack,cud weight=16.85
+V075 A04 P15 rflaws=cud weight=16.80
+V076 A02 P13 rflaws=crack-N,flaw-beak weight=16.99
+V077 A04 P14 weight=16.61
+V078 A12 P23 oflaws=blob-eye rflaws=flaw-beak,die-break,crack-N weight=16.89
+V079 A01 P22 weight=16.88
+V080 A13 P05 rflaws=flaw-beak,die-break,cud weight=16.66
+V081 A10 P28 rflaws=die-break weight=16.94
+V082 A05 P24 weight=16.70
+V083 A07 P04 rflaws=rim-crack,die-break weight=16.76
+V084 A10 P28 weight=16.80
+V085 A05 P07 rflaws=flaw-beak weight=16.72
+V086 A07 P28 rflaws=die-break,rim-crack,cud weight=17.27
+V087 A06 P12 oflaws=crack-chin rflaws=crack-N,flaw-beak weight=16.86
+V088 A06 P12 oflaws=crack-chin rflaws=crack-N,flaw-beak weight=16.83
+V089 A14 P26 rflaws=die-break,flaw-beak weight=16.79
+V090 A08 P23 weight=16.72
+V091 A06 P12 oflaws=crack-chin rflaws=crack-N weight=16.77
+V092 A03 P06 weight=16.73
+V093 A04 P22 rflaws=rim-crack,cud,crack-N weight=16.93
+V094 A08 P05 rflaws=flaw-beak,die-break,cud weight=16.79
+V095 A10 P28 weight=17.00
+V096 A14 P26 rflaws=die-break,flaw-beak weight=16.79
+V097 A06 P12 oflaws=crack-chin weight=16.79
+V098 A07 P04 weight=16.86
+V099 A08 P05 rflaws=flaw-beak,die-break,cud weight=16.66
+V100 A09 P29 rflaws=rim-crack,die-break weight=16.74
+V101 A01 P30 rflaws=crack-N,cud weight=16.79
+V102 A06 P12 oflaws=crack-chin weight=16.87
+V103 A08 P25 weight=16.90
+V104 A14 P26 rflaws=die-break,flaw-beak weight=16.58
+V105 A07 P04 rflaws=rim-crack,die-break,cud weight=16.78
+V106 A11 P01 weight=16.60
+V107 A12 P13 oflaws=blob-eye,crack-hair weight=16.98
+V108 A02 P13 rflaws=crack-N,flaw-beak,cud weight=16.75
+V109 A15 P28 rflaws=die-break,rim-crack weight=16.83
+V110 A16 P10 rflaws=flaw-beak,cud weight=16.77
+V111 A15 P28 rflaws=die-break,rim-crack weight=17.03
+V112 A11 P08 rflaws=crack-N weight=16.68
+V113 A10 P28 rflaws=die-break weight=16.85
+V114 A08 P23 rflaws=flaw-beak weight=16.68
+V115 A02 P13 rflaws=crack-N weight=16.71
+V116 A02 P13 rflaws=crack-N,flaw-beak weight=16.64
+V117 A11 P01 rflaws=crack-N,die-break,rim-crack weight=16.73
+V118 A10 P28 weight=16.68
+V119 A02 P13 rflaws=crack-N,flaw-beak,cud weight=16.89
+V120 A07 P04 rflaws=rim-crack weight=16.70

@@ -1,0 +1,186 @@
+#!/usr/bin/env bash
+# Flanchain: a die-study lab for ancient coins.  From a record of which obverse and reverse dies
+# struck each coin it estimates how many dies the issue used, puts the die-linked chains in
+# striking order (spectral seriation + local search, oriented by die states), reads die-state
+# histories, and checks itself on synthetic mints.  All the numerical work runs in awk.
+set -euo pipefail
+export LC_ALL=C
+
+HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+readonly LIB="$HERE/../lib"
+readonly MAX_BYTES=1048576
+readonly TIME_LIMIT=120
+
+usage() {
+  cat <<'TXT' >&2
+Usage: flanchain COMMAND [options] [RECORD]       (RECORD may be - for standard input)
+
+Commands
+  check RECORD           read and check a record, summarise its dies and chains
+  estimate RECORD        how many obverse and reverse dies the issue used (five estimators)
+  seriate RECORD         die-link chains in striking order, drawn as a die-use timeline
+      --boot N             bootstrap the order with N resamples (0-1000, default 0)
+      --exact              also try every order of chains up to 8 dies (a check)
+      --chains N           draw at most N chains (default 6)
+  states RECORD          die-state (flaw) histories, conflicts and the order they imply
+  dot RECORD             the die-link graph as Graphviz DOT
+  simulate estimate      estimator bias and interval coverage on synthetic mints
+      --dies N --coins N --shape K --reps N
+  simulate seriate       order recovery on synthetic mints, spectral alone vs with local search
+      --obverse N --life X --coins N --stray P --flaws N --reps N
+  eigcheck               Lanczos Fiedler solver against Jacobi and an exact answer
+      --n N --reps N       (above 120 dies only the exact path-graph answer is checked)
+  bench                  timings
+
+Common options: --seed N (1-2147483646, default 7)   --ascii (no Unicode in the output)
+
+Record: one coin per line, '#' starts a comment
+  COIN OBVERSE REVERSE [oflaws=a,b] [rflaws=c] [weight=17.12] [date=-140]
+
+Exit codes: 0 done, 1 a self-check failed, 2 bad usage or input.
+TXT
+  exit 2
+}
+
+die() {
+  printf 'flanchain: %s\n' "$1" >&2
+  exit 2
+}
+
+# int NAME VALUE LO HI: a whole number in range, or stop.
+int_opt() {
+  [[ $2 =~ ^[0-9]{1,10}$ ]] || die "$1 takes a whole number"
+  ((10#$2 >= $3 && 10#$2 <= $4)) || die "$1 is $3 to $4"
+  printf '%d' "$((10#$2))"
+}
+
+# real NAME VALUE LO HI (decimal, compared in awk)
+real_opt() {
+  [[ $2 =~ ^[0-9]{1,6}(\.[0-9]{1,6})?$ ]] || die "$1 takes a number like 0.5"
+  awk -v x="$2" -v lo="$3" -v hi="$4" 'BEGIN { exit !(x + 0 >= lo && x + 0 <= hi) }' || die "$1 is $3 to $4"
+  printf '%s' "$2"
+}
+
+read_record() {
+  local file=$1 text
+  if [[ $file == - ]]; then
+    text=$(head -c $((MAX_BYTES + 1)))
+  else
+    # A regular file only: no links, folders, pipes or devices.  The path is never printed back.
+    [[ ! -L $file && -f $file && -r $file ]] || die 'the record could not be read (it must be a regular file, not a link)'
+    text=$(head -c $((MAX_BYTES + 1)) -- "$file")
+  fi
+  ((${#text} <= MAX_BYTES)) || die 'the record is larger than 1 MB'
+  printf '%s\n' "$text"
+}
+
+# run_awk PROGRAM [awk -v assignments...] < input
+# The record is only ever data to awk: nothing in it is executed.  Every run is time-limited.
+run_awk() {
+  local prog=$1
+  shift
+  local code=0
+  timeout "$TIME_LIMIT" awk "$@" -f "$LIB/common.awk" -f "$LIB/linalg.awk" -f "$LIB/estimators.awk" \
+    -f "$LIB/states.awk" -f "$LIB/seriation.awk" -f "$LIB/mint.awk" -f "$LIB/$prog" || code=$?
+  ((code == 124)) && die "stopped after $TIME_LIMIT seconds; try a smaller job"
+  return "$code"
+}
+
+bench() {
+  local t0 t1 n
+  ns() { date +%s%N; }
+  printf '%-66s %10s\n' 'task' 'time'
+  for n in 50 150 400 1000; do
+    t0=$(ns)
+    run_awk cmd_eig.awk -v n="$n" -v lanczos_only=1 -v seed=3 >/dev/null
+    t1=$(ns)
+    printf '%-66s %8d ms\n' "Fiedler pair by Lanczos, path graph of $n dies" $(((t1 - t0) / 1000000))
+  done
+  for n in 20 60; do
+    t0=$(ns)
+    run_awk cmd_eig.awk -v n="$n" -v reps=1 -v seed=3 >/dev/null
+    t1=$(ns)
+    printf '%-66s %8d ms\n' "same check against dense Jacobi (the reference), $n dies" $(((t1 - t0) / 1000000))
+  done
+  for n in 20 40 80; do
+    t0=$(ns)
+    run_awk cmd_simulate.awk -v what=seriate -v obv="$n" -v life=1.0 -v coins=$((n * 15)) -v stray=0.02 -v flaws=2 -v reps=1 -v seed=5 >/dev/null
+    t1=$(ns)
+    printf '%-66s %8d ms\n' "simulate + seriate a $n-obverse mint ($((n * 15)) coins), both methods" $(((t1 - t0) / 1000000))
+  done
+  t0=$(ns)
+  run_awk cmd_simulate.awk -v what=estimate -v dies=200 -v coins=300 -v shape=2 -v reps=100 -v seed=5 >/dev/null
+  t1=$(ns)
+  printf '%-66s %8d ms\n' 'five estimators x 100 samples (200 dies, 300 coins)' $(((t1 - t0) / 1000000))
+  if [[ -f $HERE/../examples/hoard-of-veltis.txt ]]; then
+    t0=$(ns)
+    "$0" seriate --boot 100 "$HERE/../examples/hoard-of-veltis.txt" >/dev/null
+    t1=$(ns)
+    printf '%-66s %8d ms\n' 'example record: seriate with 100 bootstrap resamples' $(((t1 - t0) / 1000000))
+  fi
+}
+
+main() {
+  (($# >= 1)) || usage
+  local cmd=$1
+  shift
+  local file='' seed=7 ascii=0 boot=0 exact=0 chains=6
+  local what='' dies=60 coins=80 shape=0 reps=200 obv=30 life=0.6 stray=0 flaws=2 n=40
+  if [[ $cmd == simulate ]]; then
+    (($# >= 1)) || usage
+    what=$1
+    shift
+    [[ $what == estimate || $what == seriate ]] || usage
+    [[ $what == seriate ]] && reps=40
+  fi
+  while (($#)); do
+    case $1 in
+      --seed) (($# >= 2)) || usage; seed=$(int_opt --seed "$2" 1 2147483646); shift 2 ;;
+      --ascii) ascii=1; shift ;;
+      --boot) (($# >= 2)) || usage; boot=$(int_opt --boot "$2" 0 1000); shift 2 ;;
+      --exact) exact=1; shift ;;
+      --chains) (($# >= 2)) || usage; chains=$(int_opt --chains "$2" 1 1000); shift 2 ;;
+      --dies) (($# >= 2)) || usage; dies=$(int_opt --dies "$2" 2 5000); shift 2 ;;
+      --coins) (($# >= 2)) || usage; coins=$(int_opt --coins "$2" 2 5000); shift 2 ;;
+      --shape) (($# >= 2)) || usage; shape=$(real_opt --shape "$2" 0 100); shift 2 ;;
+      --reps) (($# >= 2)) || usage; reps=$(int_opt --reps "$2" 1 2000); shift 2 ;;
+      --obverse) (($# >= 2)) || usage; obv=$(int_opt --obverse "$2" 3 300); shift 2 ;;
+      --life) (($# >= 2)) || usage; life=$(real_opt --life "$2" 0.05 20); shift 2 ;;
+      --stray) (($# >= 2)) || usage; stray=$(real_opt --stray "$2" 0 0.5); shift 2 ;;
+      --flaws) (($# >= 2)) || usage; flaws=$(int_opt --flaws "$2" 0 12); shift 2 ;;
+      --n) (($# >= 2)) || usage; n=$(int_opt --n "$2" 3 1500); shift 2 ;;
+      -h | --help) usage ;;
+      -) [[ -z $file ]] || usage; file=-; shift ;;
+      -*) usage ;;
+      *) [[ -z $file ]] || usage; file=$1; shift ;;
+    esac
+  done
+
+  case $cmd in
+    check | estimate | seriate | states | dot)
+      [[ -n $file ]] || usage
+      local prog="cmd_$cmd.awk"
+      read_record "$file" | run_awk "$prog" -v seed="$seed" -v ascii="$ascii" -v boot="$boot" -v exact="$exact" -v maxchains="$chains"
+      ;;
+    simulate)
+      [[ -z $file ]] || usage
+      if [[ $what == estimate ]]; then
+        ((reps * coins <= 2000000)) || die 'reps x coins is at most 2,000,000'
+      else
+        ((reps * coins <= 400000)) || die 'reps x coins is at most 400,000 for seriation'
+        ((coins >= obv)) || die '--coins should be at least --obverse'
+      fi
+      run_awk cmd_simulate.awk -v what="$what" -v seed="$seed" -v dies="$dies" -v coins="$coins" -v shape="$shape" \
+        -v reps="$reps" -v obv="$obv" -v life="$life" -v stray="$stray" -v flaws="$flaws" </dev/null
+      ;;
+    eigcheck)
+      [[ -z $file ]] || usage
+      run_awk cmd_eig.awk -v n="$n" -v reps="$((reps > 50 ? 50 : reps))" -v seed="$seed" -v lanczos_only="$((n > 120 ? 1 : 0))" </dev/null
+      ;;
+    bench) bench ;;
+    -h | --help | help) usage ;;
+    *) usage ;;
+  esac
+}
+
+main "$@"

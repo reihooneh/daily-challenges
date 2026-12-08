@@ -1,0 +1,5 @@
+# local scratch output
+*.dot
+*.svg
+*.png
+*.tmp
