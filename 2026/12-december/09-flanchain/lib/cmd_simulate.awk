@@ -43,7 +43,7 @@ function calibrate_estimators(    rp, nn, names, i, e, d, F, cnt, sum, sq, cov, 
 function calibrate_seriation(    rp, c, p, k, best, m, x, y, t, mode, label, st, sa, sh, nz, ok, no, sumt) {
     printf "Seriation calibration: %d obverse dies, reverse life %.2f of an obverse life, %d coins,\n", obv, life, coins
     printf "  stray pairings %.0f%%, %d flaws per reverse die, %d mints (seed %d)\n", 100 * stray, flaws, reps, seed
-    printf "  %-24s %7s %9s %9s %10s %10s %10s\n", "method", "chain", "|tau|", "tau", "holes=0", "holes", "direction"
+    printf "  %-27s %7s %9s %9s %10s %10s %10s\n", "method", "chain", "|tau|", "tau", "holes=0", "holes", "direction"
     for (mode = 2; mode >= 0; mode -= 2) {
         rng_seed(seed)
         sa = st = sh = nz = ok = no = sm = 0
@@ -59,8 +59,9 @@ function calibrate_seriation(    rp, c, p, k, best, m, x, y, t, mode, label, st,
             if (SER_ORIENT[1] != "none") { no++; ok += (t > 0) }
         }
         label = (mode == 2) ? "spectral order only" : "spectral + iterated search"
-        printf "  %-24s %7.1f %9.3f %+9.3f %9.0f%% %10.2f %10s\n", label, sm / reps, sa / reps, st / reps, 100 * nz / reps, sh / reps, (no > 0 ? sprintf("%.0f%%", 100 * ok / no) : "unknown")
+        printf "  %-27s %7.1f %9.3f %+9.3f %9.0f%% %10.2f %10s\n", label, sm / reps, sa / reps, st / reps, 100 * nz / reps, sh / reps, (no > 0 ? sprintf("%.0f%%", 100 * ok / no) : "unknown")
     }
-    print "  (chain = obverse dies in the largest chain of each mint, the one scored; tau = Kendall rank correlation with the true order, 1 = perfect;"
-    print "   direction = how often die states pointed the chain the right way)"
+    print "  (chain = obverse dies in each mint's largest chain, the one scored; tau = Kendall rank"
+    print "   correlation with the true order, 1 = perfect; holes = reverse-die runs broken, which the"
+    print "   search may accept to honour die states; direction = how often the states pointed it right)"
 }
