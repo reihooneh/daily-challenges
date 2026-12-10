@@ -1,0 +1,4 @@
+# Perl::Critic 1.152 reads subroutine signatures (use v5.36) as prototypes.
+[-Subroutines::ProhibitSubroutinePrototypes]
+# `use constant` is clear and core; Readonly would be an extra dependency.
+[-ValuesAndExpressions::ProhibitConstantPragma]
