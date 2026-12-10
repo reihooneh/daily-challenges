@@ -1,0 +1,266 @@
+#!/usr/bin/env perl
+# redspout - find the arsenic in a village's tubewells, plan the next kit
+# tests, who should switch wells, and where and how deep to drill.
+use v5.36;
+use FindBin qw($RealBin);
+use lib "$RealBin/../lib";
+use Getopt::Long qw(GetOptionsFromArray);
+use Time::HiRes qw(time);
+use Redspout::Input qw(read_wells parse_kit_levels parse_number);
+use Redspout::Model qw(posterior hyper_from_string);
+use Redspout::Fit qw(fit_hyper laplace_se);
+use Redspout::Plan qw(plan_tests);
+use Redspout::Switch qw(plan_switch);
+use Redspout::Drill qw(depth_profile recommend_depth site_well);
+use Redspout::Risk qw(village_risk);
+use Redspout::Synth qw(make_village to_csv);
+use Redspout::Validate qw(run_validation);
+use Redspout::Report qw(text_map check_text fit_text wells_text plan_text switch_text
+  drill_text risk_text validate_text html_report);
+
+sub usage () {
+    return <<'USAGE';
+usage: redspout COMMAND [options] [SURVEY.csv]
+
+commands
+  check SURVEY      validate the survey and summarise it
+  fit SURVEY        fit the arsenic field (prints a --hyper string to reuse)
+  map SURVEY        text map of P(As > threshold) and the riskiest wells
+  plan SURVEY       which untested wells to test next (value of information)
+  switch SURVEY     who should fetch water from which well
+  drill SURVEY      where and how deep to sink a community well
+  risk SURVEY       people exposed and cancer burden, with 90% intervals
+  report SURVEY     everything above as one HTML page (--out FILE.html)
+  validate          simulation study on synthetic villages
+  bench             timings
+  demo              print a synthetic village survey (CSV)
+
+common options
+  --hyper S         skip fitting: sigma=..,lh=..,lz=..,tau=..,sk=..
+  --kit-levels L    the kit's colour-chart levels (default 0,10,25,50,100,250,500)
+  --threshold T     ug/L limit for "unsafe" (default 50; WHO guideline is 10)
+  --depth D         depth of the hypothetical well shown on maps (default 30 m)
+  --time-limit S    give up after S seconds (default 600)
+plan     --k N (tests, default 10) --cost C (cost of a false alarm vs a missed
+         unsafe well, default 0.2) --retest (also consider re-testing kit wells)
+switch   --walk M (150) --capacity N (extra households per well, 20)
+         --lambda L (ug/L of exposure worth walking 100 m, 10) --safe-p P (0.1)
+drill    --at X,Y (one spot; default: search the village) --target P (0.9)
+         --cell M (grid spacing of the search, 50) --well-capacity N (40)
+risk     --draws N (400) --sf F (slope factor per mg/kg/day, 1.5) --ir L (3 L/day)
+         --bw KG (60) --hh N (people per household, 4.2) --with-switch --seed N
+validate --villages N (6) --wells N (120) --no-fit --spout --seed N
+demo     --seed N --wells N --spout (records are red/green painted spouts)
+
+SURVEY.csv columns: id, x, y (metres) or lat, lon; depth (m); users
+(households); test (kit|lab|spout|none); result (kit level, lab ug/L or
+'<DL', red|green, or empty).
+USAGE
+}
+
+my %SPEC = (
+    'hyper=s' => 1, 'kit-levels=s' => 1, 'threshold=s' => 1, 'depth=s' => 1, 'time-limit=s' => 1,
+    'k=s' => 1, 'cost=s' => 1, 'retest' => 1, 'walk=s' => 1, 'capacity=s' => 1, 'lambda=s' => 1,
+    'safe-p=s' => 1, 'at=s' => 1, 'target=s' => 1, 'cell=s' => 1, 'well-capacity=s' => 1,
+    'draws=s' => 1, 'sf=s' => 1, 'ir=s' => 1, 'bw=s' => 1, 'hh=s' => 1, 'with-switch' => 1,
+    'seed=s' => 1, 'villages=s' => 1, 'wells=s' => 1, 'no-fit' => 1, 'spout' => 1, 'out=s' => 1,
+    'se' => 1, 'help' => 1,
+);
+
+sub num ($o, $k, $def, $lo, $hi, $int = 0) {
+    return $def unless defined $o->{$k};
+    my $v = parse_number($o->{$k}, "--$k");
+    die "--$k must be between $lo and $hi\n" if $v < $lo || $v > $hi;
+    die "--$k must be a whole number\n" if $int && $v != int $v;
+    return $v;
+}
+
+sub load ($o, $args) {
+    die "this command needs one survey file\n" unless @$args == 1;
+    my $levels = parse_kit_levels($o->{'kit-levels'});
+    my $wells  = read_wells($args->[0], kit_levels => $levels);
+    return ($wells, $levels);
+}
+
+sub model ($o, $wells, $levels, $quiet = 0) {
+    if ($o->{hyper}) {
+        my $hp = hyper_from_string($o->{hyper});
+        return (posterior($wells, $hp, $levels), undef);
+    }
+    my $fit = fit_hyper($wells, $levels);
+    return ($fit->{post}, $fit);
+}
+
+sub preds ($post, $wells) {
+    return { map { my ($m, $v) = $post->predict($_); ($_ => [ $m, $v ]) } @$wells };
+}
+
+sub switch_opts ($o, $T) {
+    return (walk => num($o, 'walk', 150, 10, 5000), capacity => num($o, 'capacity', 20, 0, 10000, 1),
+        lambda => num($o, 'lambda', 10, 0, 1000), safe_p => num($o, 'safe-p', 0.1, 0.001, 0.5),
+        move_p => num($o, 'cost', 0.2, 0.001, 1) / (1 + num($o, 'cost', 0.2, 0.001, 1)), threshold => $T);
+}
+
+sub main (@args) {
+    my $cmd = shift @args // '';
+    if ($cmd eq '' || $cmd eq 'help' || $cmd eq '--help' || $cmd eq '-h') { print usage(); return 0 }
+    my %o;
+    GetOptionsFromArray(\@args, \%o, keys %SPEC) or die usage();
+    if ($o{help}) { print usage(); return 0 }
+    my $limit = num(\%o, 'time-limit', 600, 1, 86400, 1);
+    local $SIG{ALRM} = sub { die "time limit of $limit s reached\n" };
+    alarm $limit;
+    my $T     = num(\%o, 'threshold', 50, 1, 1000);
+    my $depth = num(\%o, 'depth', 30, 1, 1000);
+    my $cut   = num(\%o, 'cost', 0.2, 0.001, 1);
+    my $out   = '';
+
+    if ($cmd eq 'demo') {
+        die "demo takes no file\n" if @args;
+        my $v = make_village(seed => num(\%o, 'seed', 1, 0, 4294967295, 1),
+            n => num(\%o, 'wells', 140, 5, 600, 1), spout => $o{spout});
+        $out = to_csv($v, "# synthetic village from 'redspout demo' (not real data)\n");
+    }
+    elsif ($cmd eq 'check') {
+        my ($w, $l) = load(\%o, \@args);
+        $out = "survey OK\n" . check_text($w, $l);
+    }
+    elsif ($cmd eq 'fit') {
+        my ($w, $l) = load(\%o, \@args);
+        my $t0  = time;
+        my $fit = fit_hyper($w, $l);
+        my $se  = $o{se} ? laplace_se($fit) : undef;
+        $out = check_text($w, $l) . fit_text($fit, $se) . sprintf("  (%.1f s)\n", time - $t0);
+    }
+    elsif ($cmd eq 'map') {
+        my ($w, $l) = load(\%o, \@args);
+        my ($post) = model(\%o, $w, $l);
+        my $pr = preds($post, $w);
+        $out = text_map($post, $w, $pr, threshold => $T, depth => $depth, cut => $cut / (1 + $cut))
+          . "\n" . wells_text($w, $pr, $T);
+    }
+    elsif ($cmd eq 'plan') {
+        my ($w, $l) = load(\%o, \@args);
+        my ($post) = model(\%o, $w, $l);
+        my $plan = plan_tests($post, k => num(\%o, 'k', 10, 1, 50, 1), threshold => $T, cost => $cut, retest => $o{retest});
+        my $pr = preds($post, $w);
+        $out = plan_text($plan, $T) . "\n" . text_map($post, $w, $pr, threshold => $T, depth => $depth,
+            cut => $cut / (1 + $cut), picks => $plan->{picks});
+    }
+    elsif ($cmd eq 'switch') {
+        my ($w, $l) = load(\%o, \@args);
+        my ($post) = model(\%o, $w, $l);
+        $out = switch_text(plan_switch($w, preds($post, $w), switch_opts(\%o, $T)), $T);
+    }
+    elsif ($cmd eq 'drill') {
+        my ($w, $l) = load(\%o, \@args);
+        my ($post) = model(\%o, $w, $l);
+        my $tgt = num(\%o, 'target', 0.9, 0.5, 0.999);
+        if (defined $o{at}) {
+            my ($x, $y) = $o{at} =~ /^\s*([^,]+),([^,]+)\s*$/ or die "--at wants X,Y in metres\n";
+            ($x, $y) = (parse_number($x, '--at x'), parse_number($y, '--at y'));
+            die "--at must be within 1000 km of the origin\n" if abs($x) > 1e6 || abs($y) > 1e6;
+            my $prof = depth_profile($post, $x, $y, threshold => $T);
+            $out = sprintf("Depth profile at (%g, %g)\n", $x, $y) . drill_text($prof, recommend_depth($prof, $tgt), undef, $T, $tgt);
+        }
+        else {
+            my $site = site_well($post, preds($post, $w), threshold => $T, target => $tgt,
+                cell => num(\%o, 'cell', 50, 5, 5000), capacity => num(\%o, 'well-capacity', 40, 1, 10000, 1),
+                walk => num(\%o, 'walk', 150, 10, 5000), lambda => num(\%o, 'lambda', 10, 0, 1000));
+            $out = $site ? drill_text($site->{profile}, { depth => $site->{depth} }, $site, $T, $tgt)
+              : "No site and depth in the village reaches the target with a benefit.\n";
+        }
+    }
+    elsif ($cmd eq 'risk') {
+        my ($w, $l) = load(\%o, \@args);
+        my ($post) = model(\%o, $w, $l);
+        my %ro = (draws => num(\%o, 'draws', 400, 10, 5000, 1), sf => num(\%o, 'sf', 1.5, 0, 1000),
+            ir => num(\%o, 'ir', 3, 0.1, 20), bw => num(\%o, 'bw', 60, 5, 200), hh => num(\%o, 'hh', 4.2, 1, 50),
+            seed => num(\%o, 'seed', 1, 0, 4294967295, 1));
+        $out = risk_text(village_risk($post, %ro), 'Now');
+        if ($o{'with-switch'}) {
+            my $sw = plan_switch($w, preds($post, $w), switch_opts(\%o, $T));
+            $out .= risk_text(village_risk($post, %ro, uses => $sw->{uses}), 'After the switching plan');
+        }
+    }
+    elsif ($cmd eq 'report') {
+        my ($w, $l) = load(\%o, \@args);
+        my $path = $o{out} // die "report needs --out FILE.html\n";
+        die "--out must be a .html path without control characters\n"
+          unless $path =~ /\.html?\z/i && $path !~ /[\x00-\x1F]/ && length $path < 1024;
+        die "--out '$path' exists and is not a regular file\n" if -e $path && (-l $path || !-f $path);
+        my ($post) = model(\%o, $w, $l);
+        my $pr   = preds($post, $w);
+        my $plan = plan_tests($post, k => num(\%o, 'k', 10, 1, 50, 1), threshold => $T, cost => $cut);
+        my $sw   = plan_switch($w, $pr, switch_opts(\%o, $T));
+        my $site = site_well($post, $pr, threshold => $T, target => num(\%o, 'target', 0.9, 0.5, 0.999));
+        my $risk = village_risk($post, seed => 1);
+        my $hh   = 0;
+        $hh += $_->{users} for @$w;
+        my %d = (wells => $w, pred => $pr, threshold => $T, depth => $depth, cut => $cut / (1 + $cut),
+            plan => $plan, switch => $sw, site => $site, risk => $risk,
+            risk_after => village_risk($post, seed => 1, uses => $sw->{uses}),
+            surface => Redspout::Report::surface($post, $w, $depth, 48, 32, $T),
+            hyper => $post->hyper, households => $hh, tested => scalar(grep { $_->{test} ne 'none' } @$w));
+        open(my $fh, '>:raw', $path) or die "cannot write '$path': $!\n";
+        print $fh html_report(\%d);
+        close $fh or die "cannot write '$path': $!\n";
+        $out = "wrote $path\n";
+    }
+    elsif ($cmd eq 'validate') {
+        die "validate takes no file\n" if @args;
+        my $R = num(\%o, 'villages', 6, 1, 100, 1);
+        my $v = run_validation(villages => $R, n => num(\%o, 'wells', 120, 30, 400, 1),
+            fit => !$o{'no-fit'}, spout => $o{spout}, seed => num(\%o, 'seed', 1, 1, 1000000, 1),
+            progress => sub ($r, $n) { print STDERR "  village $r/$n\r" });
+        print STDERR "\n";
+        $out = validate_text($v);
+    }
+    elsif ($cmd eq 'bench') {
+        die "bench takes no file\n" if @args;
+        $out = bench();
+    }
+    else { die "unknown command '" . substr($cmd, 0, 20) =~ s/[^\x20-\x7E]/?/gr . "'\n" . usage() }
+    alarm 0;
+    print $out;
+    return 0;
+}
+
+sub bench () {
+    my $levels = [ 0, 10, 25, 50, 100, 250, 500 ];
+    my $s = sprintf "%-34s %10s\n", 'task', 'seconds';
+    for my $n (50, 100, 200, 300) {
+        my $v  = make_village(seed => 3, n => int($n / 0.6));
+        my $tr = grep { $_->{test} ne 'none' } @$v;
+        my $t0 = time;
+        my $p  = posterior($v, Redspout::Synth::TRUE_HYPER(), $levels);
+        $s .= sprintf "%-34s %10.3f\n", "EP, $tr tested wells ($p->{ep}{sweeps} sweeps)", time - $t0;
+    }
+    my $v = make_village(seed => 3, n => 140);
+    my $t0 = time;
+    my $f = fit_hyper($v, $levels);
+    $s .= sprintf "%-34s %10.3f\n", "fit hyperparameters ($f->{evals} evals)", time - $t0;
+    $t0 = time;
+    plan_tests($f->{post}, k => 10);
+    $s .= sprintf "%-34s %10.3f\n", 'plan 10 tests', time - $t0;
+    my $pr = preds($f->{post}, $v);
+    $t0 = time;
+    plan_switch($v, $pr);
+    $s .= sprintf "%-34s %10.3f\n", 'switching min-cost flow', time - $t0;
+    $t0 = time;
+    site_well($f->{post}, $pr);
+    $s .= sprintf "%-34s %10.3f\n", 'site search', time - $t0;
+    $t0 = time;
+    village_risk($f->{post}, draws => 400);
+    $s .= sprintf "%-34s %10.3f\n", 'risk, 400 joint draws', time - $t0;
+    return $s;
+}
+
+my $rc = eval { main(@ARGV) };
+if (!defined $rc) {
+    alarm 0;
+    (my $e = $@ || "unknown error\n") =~ s/ at \S+ line \d+\.?\n?$/\n/;
+    print STDERR "redspout: $e";
+    exit 2;
+}
+exit $rc;
