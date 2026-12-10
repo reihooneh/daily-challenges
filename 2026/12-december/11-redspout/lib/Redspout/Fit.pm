@@ -8,7 +8,7 @@ package Redspout::Fit;
 #    Cressie's (1985) weights N(h) / gamma(h)^2.
 # 2. Maximum a posteriori hyperparameters: the EP approximation to the log
 #    marginal likelihood plus weakly informative log-normal priors,
-#    maximised by Nelder-Mead in log space (Lagarias et al. 1998 settings),
+#    maximised by Nelder-Mead in log space (adaptive coefficients of Gao & Han 2012),
 #    warm-starting EP from the previous site parameters.
 # 3. A Laplace approximation: the finite-difference Hessian of the log
 #    posterior at the mode gives standard errors of the log hyperparameters.
