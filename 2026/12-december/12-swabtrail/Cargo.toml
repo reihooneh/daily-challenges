@@ -1,0 +1,15 @@
+[package]
+name = "swabtrail"
+version = "0.1.0"
+edition = "2021"
+description = "Infers how much hospital-ward spread of resistant bacteria (MRSA, VRE, CPE) comes from patient-to-patient transmission, from admission records and screening swabs"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false
+
+[profile.test]
+opt-level = 2
