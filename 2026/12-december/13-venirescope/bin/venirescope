@@ -1,0 +1,10 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// venirescope: finds where a court's jury pool stops looking like its community.
+require __DIR__ . '/../src/autoload.php';
+
+ini_set('memory_limit', '512M');
+exit(Venirescope\Cli::run(array_slice($argv, 1), STDIN, STDOUT, STDERR));
