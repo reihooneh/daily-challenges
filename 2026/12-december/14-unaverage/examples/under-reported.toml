@@ -1,0 +1,104 @@
+[case]
+name = "Example claimant: under-reported earnings"
+start = 2023-07-03
+fortnights = 26
+mode = "earned"
+raised_debt = 3501.68
+
+[benefit]
+base = 780.0
+thresholds = [150.0, 256.0]
+rates = [0.5, 0.6]
+
+[withholding]
+brackets = [[361.0, 0.0, 0.0], [500.0, 0.16, 57.8462], [625.0, 0.26, 107.8462], [721.0, 0.18, 57.8462], [865.0, 0.189, 64.3365], [1282.0, 0.3227, 180.0385], [2596.0, 0.32, 176.5769], [3653.0, 0.39, 358.3077], [1000000000.0, 0.47, 650.6154]]
+
+[payments]
+paid = [780.0, 780.0, 780.0, 780.0, 0.0, 585.47, 0.0, 780.0, 780.0, 780.0, 167.56, 0.0, 521.56, 220.36, 0.0, 0.0, 0.0, 0.0, 0.0, 780.0, 780.0, 780.0, 780.0, 780.0, 780.0, 780.0]
+declared = [0.0, 0.0, 0.0, 0.0, 1847.6, 491.88, 2218.0, 0.0, 0.0, 0.0, 1188.4, 1541.4, 598.4, 1100.4, 3446.0, 3047.2, 2866.2, 1890.4, 1625.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+[[employer]]
+name = "Corner Grocer"
+start = 2023-08-29
+end = 2024-03-06
+cycle = "monthly"
+first_period_start = 2023-08-01
+max_daily_gross = 372.0
+ato_total = 15407.0
+
+[[employer.payslip]]
+period_start = 2023-11-01
+gross = 2647.4
+
+[[employer.deposit]]
+period_start = 2023-10-01
+net = 2730.6
+
+[[employer.deposit]]
+period_start = 2023-12-01
+net = 1550.0
+
+[[employer.deposit]]
+period_start = 2024-01-01
+net = 2215.2
+
+[[employer.deposit]]
+period_start = 2024-02-01
+net = 1853.6
+
+[[employer.deposit]]
+period_start = 2024-03-01
+net = 0.0
+
+[[employer]]
+name = "Bayview Hotel"
+start = 2023-09-21
+end = 2024-04-01
+cycle = "fortnightly"
+first_period_start = 2023-09-15
+max_daily_gross = 408.0
+ato_total = 13708.8
+
+[[employer.payslip]]
+period_start = 2023-09-15
+gross = 102.0
+
+[[employer.payslip]]
+period_start = 2023-11-10
+gross = 1244.4
+
+[[employer.payslip]]
+period_start = 2023-12-08
+gross = 598.4
+
+[[employer.payslip]]
+period_start = 2023-12-22
+gross = 394.4
+
+[[employer.payslip]]
+period_start = 2024-03-29
+gross = 0.0
+
+[[employer.deposit]]
+period_start = 2023-09-29
+net = 744.0
+
+[[employer.deposit]]
+period_start = 2024-01-05
+net = 1318.8
+
+[[employer.deposit]]
+period_start = 2024-01-19
+net = 846.4
+
+[[employer.deposit]]
+period_start = 2024-02-02
+net = 2202.0
+
+[[employer.deposit]]
+period_start = 2024-02-16
+net = 1584.8
+
+[[employer.deposit]]
+period_start = 2024-03-01
+net = 1768.8

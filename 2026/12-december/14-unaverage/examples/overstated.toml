@@ -1,0 +1,353 @@
+[case]
+name = "Example claimant: overstated debt"
+start = 2023-07-03
+fortnights = 26
+mode = "earned"
+raised_debt = 7678.16
+
+[benefit]
+base = 780.0
+thresholds = [150.0, 256.0]
+rates = [0.5, 0.6]
+
+[withholding]
+brackets = [[361.0, 0.0, 0.0], [500.0, 0.16, 57.8462], [625.0, 0.26, 107.8462], [721.0, 0.18, 57.8462], [865.0, 0.189, 64.3365], [1282.0, 0.3227, 180.0385], [2596.0, 0.32, 176.5769], [3653.0, 0.39, 358.3077], [1000000000.0, 0.47, 650.6154]]
+
+[payments]
+paid = [780.0, 780.0, 780.0, 780.0, 780.0, 780.0, 192.14, 0.0, 780.0, 0.0, 189.7, 0.0, 780.0, 780.0, 0.0, 0.0, 515.02, 122.44, 753.0, 161.93, 375.88, 168.22, 717.4, 725.56, 780.0, 780.0]
+declared = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1147.44, 3789.4, 0.0, 1609.4, 1151.5, 4291.8, 0.0, 0.0, 3342.6, 1803.0, 609.3, 1263.6, 204.0, 1197.78, 841.2, 1187.3, 272.0, 258.4, 0.0, 0.0]
+
+[[employer]]
+name = "Gumtree Removals"
+start = 2023-09-20
+end = 2024-05-04
+cycle = "weekly"
+first_period_start = 2023-09-15
+max_daily_gross = 408.0
+ato_total = 12396.4
+
+[[employer.payslip]]
+period_start = 2023-09-15
+gross = 258.4
+
+[[employer.payslip]]
+period_start = 2023-09-22
+gross = 700.4
+
+[[employer.payslip]]
+period_start = 2023-10-06
+gross = 884.0
+
+[[employer.payslip]]
+period_start = 2023-10-13
+gross = 272.0
+
+[[employer.payslip]]
+period_start = 2023-10-20
+gross = 1462.0
+
+[[employer.payslip]]
+period_start = 2023-11-17
+gross = 0.0
+
+[[employer.payslip]]
+period_start = 2023-11-24
+gross = 0.0
+
+[[employer.payslip]]
+period_start = 2023-12-15
+gross = 598.4
+
+[[employer.payslip]]
+period_start = 2023-12-29
+gross = 0.0
+
+[[employer.payslip]]
+period_start = 2024-01-05
+gross = 340.0
+
+[[employer.payslip]]
+period_start = 2024-01-26
+gross = 272.0
+
+[[employer.payslip]]
+period_start = 2024-02-09
+gross = 238.0
+
+[[employer.payslip]]
+period_start = 2024-02-16
+gross = 510.0
+
+[[employer.payslip]]
+period_start = 2024-03-01
+gross = 578.0
+
+[[employer.payslip]]
+period_start = 2024-03-08
+gross = 0.0
+
+[[employer.payslip]]
+period_start = 2024-03-15
+gross = 0.0
+
+[[employer.payslip]]
+period_start = 2024-03-22
+gross = 306.0
+
+[[employer.payslip]]
+period_start = 2024-03-29
+gross = 680.0
+
+[[employer.payslip]]
+period_start = 2024-04-05
+gross = 0.0
+
+[[employer.payslip]]
+period_start = 2024-04-12
+gross = 598.4
+
+[[employer.payslip]]
+period_start = 2024-04-26
+gross = 374.0
+
+[[employer.payslip]]
+period_start = 2024-05-03
+gross = 0.0
+
+[[employer.deposit]]
+period_start = 2023-10-27
+net = 429.0
+
+[[employer.deposit]]
+period_start = 2023-11-03
+net = 671.0
+
+[[employer.deposit]]
+period_start = 2023-11-10
+net = 525.4
+
+[[employer.deposit]]
+period_start = 2023-12-01
+net = 258.4
+
+[[employer.deposit]]
+period_start = 2023-12-22
+net = 0.0
+
+[[employer.deposit]]
+period_start = 2024-01-12
+net = 0.0
+
+[[employer.deposit]]
+period_start = 2024-02-02
+net = 458.0
+
+[[employer.deposit]]
+period_start = 2024-02-23
+net = 0.0
+
+[[employer.deposit]]
+period_start = 2024-04-19
+net = 340.0
+
+[[employer]]
+name = "Corner Grocer"
+start = 2023-09-12
+end = 2024-05-16
+cycle = "monthly"
+first_period_start = 2023-09-01
+max_daily_gross = 372.0
+ato_total = 11637.4
+
+[[employer.payslip]]
+period_start = 2023-09-01
+gross = 620.0
+
+[[employer.payslip]]
+period_start = 2023-12-01
+gross = 1302.0
+
+[[employer.payslip]]
+period_start = 2024-02-01
+gross = 669.6
+
+[[employer.payslip]]
+period_start = 2024-03-01
+gross = 2467.6
+
+[[employer.payslip]]
+period_start = 2024-05-01
+gross = 545.6
+
+[[employer.deposit]]
+period_start = 2023-10-01
+net = 1147.0
+
+[[employer.deposit]]
+period_start = 2023-11-01
+net = 279.0
+
+[[employer.deposit]]
+period_start = 2024-01-01
+net = 2454.6
+
+[[employer]]
+name = "Harbour Cafe"
+start = 2023-08-15
+end = 2024-05-25
+cycle = "weekly"
+first_period_start = 2023-08-14
+max_daily_gross = 408.0
+ato_total = 24738.4
+
+[[employer.payslip]]
+period_start = 2023-08-14
+gross = 530.4
+
+[[employer.payslip]]
+period_start = 2023-08-21
+gross = 1142.4
+
+[[employer.payslip]]
+period_start = 2023-08-28
+gross = 0.0
+
+[[employer.payslip]]
+period_start = 2023-09-04
+gross = 0.0
+
+[[employer.payslip]]
+period_start = 2023-09-11
+gross = 1020.0
+
+[[employer.payslip]]
+period_start = 2023-09-18
+gross = 646.0
+
+[[employer.payslip]]
+period_start = 2023-09-25
+gross = 1754.4
+
+[[employer.payslip]]
+period_start = 2023-10-02
+gross = 102.0
+
+[[employer.payslip]]
+period_start = 2023-11-13
+gross = 918.0
+
+[[employer.payslip]]
+period_start = 2023-11-20
+gross = 1360.0
+
+[[employer.payslip]]
+period_start = 2023-12-04
+gross = 1292.0
+
+[[employer.payslip]]
+period_start = 2023-12-25
+gross = 850.0
+
+[[employer.payslip]]
+period_start = 2024-01-08
+gross = 870.4
+
+[[employer.payslip]]
+period_start = 2024-02-05
+gross = 612.0
+
+[[employer.payslip]]
+period_start = 2024-02-12
+gross = 748.0
+
+[[employer.payslip]]
+period_start = 2024-02-19
+gross = 544.0
+
+[[employer.payslip]]
+period_start = 2024-03-25
+gross = 720.8
+
+[[employer.payslip]]
+period_start = 2024-04-01
+gross = 992.8
+
+[[employer.payslip]]
+period_start = 2024-04-08
+gross = 0.0
+
+[[employer.payslip]]
+period_start = 2024-05-06
+gross = 272.0
+
+[[employer.payslip]]
+period_start = 2024-05-13
+gross = 0.0
+
+[[employer.deposit]]
+period_start = 2023-10-16
+net = 953.4
+
+[[employer.deposit]]
+period_start = 2023-10-23
+net = 1078.0
+
+[[employer.deposit]]
+period_start = 2023-10-30
+net = 615.0
+
+[[employer.deposit]]
+period_start = 2023-11-06
+net = 861.4
+
+[[employer.deposit]]
+period_start = 2023-11-27
+net = 753.0
+
+[[employer.deposit]]
+period_start = 2023-12-18
+net = 136.0
+
+[[employer.deposit]]
+period_start = 2024-01-15
+net = 848.0
+
+[[employer.deposit]]
+period_start = 2024-01-22
+net = 753.0
+
+[[employer.deposit]]
+period_start = 2024-01-29
+net = 0.0
+
+[[employer.deposit]]
+period_start = 2024-02-26
+net = 136.0
+
+[[employer.deposit]]
+period_start = 2024-03-04
+net = 102.0
+
+[[employer.deposit]]
+period_start = 2024-03-11
+net = 102.0
+
+[[employer.deposit]]
+period_start = 2024-03-18
+net = 0.0
+
+[[employer.deposit]]
+period_start = 2024-04-15
+net = 0.0
+
+[[employer.deposit]]
+period_start = 2024-04-22
+net = 615.0
+
+[[employer.deposit]]
+period_start = 2024-04-29
+net = 0.0
+
+[[employer.deposit]]
+period_start = 2024-05-20
+net = 258.4
