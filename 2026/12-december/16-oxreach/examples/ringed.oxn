@@ -1,0 +1,43 @@
+# Saltmarsh Royal: a made-up hospital with a ring main and a second, reserve plant
+# whose regulator is set lower, so it only opens when the first one sags.
+hospital "Saltmarsh Royal (fictional)"
+therapy hfno 45 cpap 60
+
+node plant
+node reserve
+node north
+node east
+node south
+node west
+node a height 4
+node b height 4
+node c height 8
+node d height 8
+node e height 12
+
+source vie  at plant   set 420 capacity 3000 droop 8 tank 12000 level 0.7
+source bank at reserve set 385 capacity 500 droop 10
+
+pipe feed      plant north bore 39.6 length 45 fittings 12
+pipe feed2     reserve south bore 26.2 length 30 fittings 8
+pipe ring-ne   north east bore 20.2 length 60 fittings 8
+pipe ring-es   east south bore 20.2 length 55 fittings 8
+pipe ring-sw   south west bore 20.2 length 60 fittings 8
+pipe ring-wn   west north bore 20.2 length 50 fittings 8
+pipe drop-a    east a bore 13.6 length 20 fittings 6
+pipe drop-b    south b bore 13.6 length 25 fittings 6
+pipe drop-c    west c bore 13.6 length 30 fittings 6
+pipe drop-d    south d bore 10 length 28 fittings 6
+pipe drop-e    west e bore 13.6 length 34 fittings 6
+
+ward a "Emergency" at a beds 20 volume 700 ach 10
+ward b "Medical B" at b beds 28 volume 900 ach 5
+ward c "Medical C" at c beds 28 volume 900 ach 5
+ward d "Renal"     at d beds 18 volume 600 ach 5
+ward e "Maternity" at e beds 22 volume 800 ach 6
+
+patients a nasal 3 mask 4 hfno 1 cpap 1
+patients b nasal 6 mask 2 hfno 1
+patients c nasal 5 mask 1
+patients d nasal 2
+patients e nasal 2

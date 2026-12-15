@@ -1,0 +1,76 @@
+# Harrow Vale General: a made-up district hospital.
+# Every ward hangs off one main. The high-dependency unit was added later, on the
+# end of Ward 4's pipe, the way many real ones were.
+hospital "Harrow Vale General (fictional)"
+limit pressure 370 oxygen 23.5
+uncertainty common 0.15 ward 0.25 pipe 0.25 set 3
+
+node plant
+node main1
+node level1  height 4
+node level2  height 8
+node level3  height 12
+node w1      height 4
+node w2      height 4
+node theatre height 4
+node icu     height 8
+node w3      height 8
+node w4      height 8
+node hdu     height 8
+node w5      height 12
+node w6      height 12
+
+source vie at plant set 415 capacity 3000 droop 8 tank 10000 level 0.62
+vaporiser vie area 48 gap 60 changeover 12 air 6 humidity 90
+
+pipe main     plant  main1   bore 39.6 length 90 fittings 25
+pipe riser1   main1  level1  bore 32.6 length 12 fittings 6
+pipe riser2   level1 level2  bore 32.6 length 4 fittings 3
+pipe riser3   level2 level3  bore 26.2 length 4 fittings 3
+pipe to-w1    level1 w1      bore 13.6 length 32 fittings 8
+pipe to-w2    level1 w2      bore 13.6 length 45 fittings 9
+pipe to-thr   level1 theatre bore 20.2 length 38 fittings 8
+pipe to-icu   level2 icu     bore 26.2 length 30 fittings 8
+pipe to-w3    level2 w3      bore 13.6 length 30 fittings 7
+pipe to-w4    level2 w4      bore 13.6 length 42 fittings 9
+pipe to-hdu   w4     hdu     bore 10 length 24 fittings 6
+pipe to-w5    level3 w5      bore 13.6 length 36 fittings 8
+pipe to-w6    level3 w6      bore 13.6 length 50 fittings 10
+
+ward w1      "Ward 1 Medical"      at w1 beds 28 volume 900 ach 6
+ward w2      "Ward 2 Surgical"     at w2 beds 28 volume 900 ach 6
+ward theatre "Theatres"            at theatre beds 8 accepts 0 volume 800 ach 22
+ward icu     "Intensive care"      at icu beds 14 accepts 3 volume 1000 ach 10
+ward w3      "Ward 3 Respiratory"  at w3 beds 24 volume 800 ach 6
+ward w4      "Ward 4 Elderly care" at w4 beds 28 volume 900 ach 1.5
+ward hdu     "High dependency"     at hdu beds 7 volume 260 ach 2.5
+ward w5      "Ward 5 Cardiac"      at w5 beds 26 volume 850 ach 6
+ward w6      "Ward 6 Stroke"       at w6 beds 24 volume 800 ach 1.5
+
+patients w1 nasal 6 mask 1
+patients w2 nasal 5
+patients theatre vent 3
+patients icu vent 7 hfno 2
+patients w3 nasal 7 mask 3 hfno 2
+patients w4 nasal 6 mask 1
+patients hdu mask 1 hfno 2
+patients w5 nasal 4 mask 1
+patients w6 nasal 3
+
+# Load tests by the medical gas team: litres a minute drawn, gauge reading in kPa.
+loadtest draw w1  275 read w1  400 sd 1.5
+loadtest draw w3  275 read w3  386 sd 1.5
+loadtest draw w4  100 read w4  400 sd 1.5
+loadtest draw hdu 40  read hdu 384 sd 1.5
+loadtest draw w6  275 read w6  392 sd 1.5
+loadtest draw icu 275 read icu 406 sd 1.5
+
+# What the estates team could build, with rough prices.
+option hdu-own-feed cost 18000 newpipe level2 hdu bore 26.2 length 48 fittings 10
+option hdu-bigger   cost 7000  rebore to-hdu 20.2
+option w4-bigger    cost 11000 rebore to-w4 26.2
+option w3-bigger    cost 9000  rebore to-w3 26.2
+option ring-w3-w4   cost 12000 newpipe w3 w4 bore 20.2 length 26 fittings 6
+option bigger-plant cost 60000 capacity vie 5000
+option w1-bigger    cost 9000  rebore to-w1 20.2
+option main-bigger  cost 26000 rebore main 51.6
