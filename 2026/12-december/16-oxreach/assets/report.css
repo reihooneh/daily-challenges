@@ -50,7 +50,7 @@ svg .b{font-weight:800}
 svg .e{text-anchor:end}
 svg .m{text-anchor:middle}
 svg .x{fill:var(--bad);font-weight:800}
-.map{min-width:680px}.wide{min-width:540px}.wide td:last-child{min-width:190px}
+.map{min-width:620px}.wide{min-width:540px}.wide td:last-child{min-width:190px}
 .plot{min-width:420px}
 .barsvg{min-width:120px;margin:0}
 .p1{stroke:var(--l1)}
