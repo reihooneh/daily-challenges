@@ -1,0 +1,14 @@
+{
+  "name": "beatrelay",
+  "version": "1.0.0",
+  "description": "Learns how a volunteer CPR-responder scheme really performs from its own alert log, then tunes each zone's alert radius and AED-fetch rule for survival under a volunteer-burden budget",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "beatrelay": "src/cli.js" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "bench": "node bench/bench.js",
+    "demo": "node src/cli.js simulate --out examples --seed 7 && node src/cli.js report examples/town.json examples/alerts.csv --out examples/report.html"
+  },
+  "engines": { "node": ">=20" }
+}
