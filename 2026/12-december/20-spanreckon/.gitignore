@@ -1,0 +1,5 @@
+# generated reports other than the committed example
+/report*.html
+/tmp/
+*.png
+.DS_Store
