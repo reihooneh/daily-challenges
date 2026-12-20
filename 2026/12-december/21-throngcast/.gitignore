@@ -1,0 +1,4 @@
+build/
+/report*.html
+*.png
+.DS_Store
