@@ -1,0 +1,42 @@
+# Riverside Festival (fictional): one evening, two stages, a food court.
+venue "Riverside Festival"
+step 10
+limit 4.0
+uncertainty arrival=0.35 dwell=0.4 start=0.25 shares=40
+
+zone plaza    area=1600 start=400 dwell=300  label="Entry plaza"
+zone front    area=700  start=250 dwell=2400 label="Main stage front"
+zone lawn     area=2600 start=600 dwell=1800 label="Main stage lawn"
+zone food     area=900  start=200 dwell=900  label="Food court"
+zone river    area=1100 start=150 dwell=1500 label="River stage"
+zone walk     area=500  start=60  dwell=120  label="Riverside walk"
+
+entrance north to=plaza capacity=6 queue=150
+entrance south to=walk  capacity=3 queue=40
+arrive north 0:1.2 1800:2.6 3600:2.2 5400:0.8
+arrive south 0:0.4 1800:0.9 3600:0.8 5400:0.3
+
+link plaza-lawn  from=plaza to=lawn  width=12 length=60 share=6
+link plaza-food  from=plaza to=food  width=6  length=50 share=3
+link plaza-walk  from=plaza to=walk  width=5  length=40 share=1
+link lawn-front  from=lawn  to=front width=10 length=40 share=4
+link lawn-plaza  from=lawn  to=plaza width=12 length=60 share=2
+link lawn-food   from=lawn  to=food  width=6  length=50 share=2
+link front-lawn  from=front to=lawn  width=10 length=40 share=3
+link food-plaza  from=food  to=plaza width=6  length=50 share=2
+link food-lawn   from=food  to=lawn  width=6  length=50 share=2
+link food-walk   from=food  to=walk  width=4  length=40 share=1
+link walk-river  from=walk  to=river width=5  length=80 share=3
+link walk-plaza  from=walk  to=plaza width=5  length=40 share=1
+link walk-food   from=walk  to=food  width=4  length=40 share=1
+link river-walk  from=river to=walk  width=5  length=80 share=1
+exit east-gate   from=plaza width=8 length=50 share=1
+exit river-gate  from=river width=4 length=60 share=0.6
+exit front-gate  from=front width=3 length=30 share=0
+
+counter c-north  on=north sd=0.03
+counter c-south  on=south sd=0.03
+counter c-lawn   on=plaza-lawn sd=0.06
+counter c-front  on=lawn-front sd=0.08
+counter c-east   on=east-gate sd=0.05
+camera  cam-front zone=front sd=0.15
