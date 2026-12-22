@@ -1,0 +1,5 @@
+/*.svg
+/*.net
+test/_tmp_*
+__pycache__/
+*.tmp
