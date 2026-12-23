@@ -1,0 +1,31 @@
+Validation on 40 synthetic feeders (673 meters, 28 days of half-hour data each, exact AC power flow, 0.1 V meter rounding, calibration offsets)
+
+Topology (which meter is fed from which)
+method                                        parents right  whole tree right
+--------------------------------------------  -------------  ----------------
+spanning tree of voltage-difference variance          67.5%              0/40
++ Bayesian structure search (Voltfair)                92.7%             28/40
+
+Impedance posterior (614 spans with the right subtree, 281 of them on feeders with a fault, judged against the network as it is after the fault)
+  90% intervals for R contain the truth: 88.9% (95% CI 86.2-91.2%)
+  90% intervals for X contain the truth: 87.1% (95% CI 84.3-89.6%)
+  median relative error of R: 1.8%, 90th percentile 11.9%
+
+Export limits at noon, judged on the TRUE network (target: chance of any meter above 253 V <= 5%)
+method                      mean P(over-voltage)  feeders > 2x target  total kW  smallest kW  Jain fairness
+--------------------------  --------------------  -------------------  --------  -----------  -------------
+fixed 5 kW per customer                    75.9%                32/40      84.1         5.00          1.000
+best guess, no uncertainty                  6.7%                 9/40      80.7         1.97          0.731
+Voltfair                                    6.0%                 7/40      80.3         1.96          0.729
+oracle (true network)                       4.3%                 0/40      80.1         1.95          0.725
+  Voltfair mean P(over-voltage) 6.0% +/- 1.6 (95% CI over feeders); 5.0% on the 28 feeders whose tree was learned exactly, 8.4% on the other 12.
+  Voltfair gives 100.3% of the oracle's total export on average.
+
+Neutral watch (loop resistance +0.12 ohm on one random span from day 14 in every second feeder)
+  detected: 19/20 (95% CI 76-99%), dated within one day: 19/20
+  size of the step, estimate minus truth: median 0.0004 ohm
+  feeders with any false alarm: 0/20; false alarms per healthy span: 1/653
+
+real	0m36.515s
+user	0m36.472s
+sys	0m0.012s
