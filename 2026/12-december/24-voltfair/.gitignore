@@ -1,0 +1,5 @@
+build/
+voltfair
+voltfair_tests
+*.o
+gmon.out
