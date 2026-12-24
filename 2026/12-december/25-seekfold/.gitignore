@@ -1,0 +1,5 @@
+seekfold
+*.html
+*.test
+*.out
+/scratch/
