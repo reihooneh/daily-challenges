@@ -1,0 +1,48 @@
+Validation: 30 synthetic roads of 20 km, 40 persistence trials, 300 posterior draws each. Truth known; nothing tuned on it.
+
+ rep  found  true/y   naive   model   inCI cell90  top10    vw% blind%   hot%
+   1     55     238      55     226    yes    96%     0%   100%    38%    10%
+   2     34     153      34     166    yes    78%    50%    75%   -33%   -33%
+   3     51     176      51     245    yes    81%    50%   100%    89%    79%
+   4     48     175      48     204    yes    96%     0%    94%    91%    81%
+   5     33     145      33     116    yes    87%    50%   100%    84%    21%
+   6     49     157      49     225    yes    82%    50%   100%    24%   -30%
+   7     27     150      27     128    yes    96%   100%   100%    70%     2%
+   8     75     225      75     280    yes    88%    50%    96%     9%    -4%
+   9     41     184      41     239    yes    86%    50%    92%    48%    47%
+  10     40     180      40     134     no    84%    50%    97%    28%    27%
+  11     63     200      63     281    yes    65%     0%    93%    76%    14%
+  12     56     231      56     238    yes    94%   100%    98%    77%    43%
+  13     61     212      61     170    yes    79%    50%    98%    64%    54%
+  14     36     128      36     116    yes    82%   100%    97%    83%    71%
+  15     51     190      51     331     no    62%    50%    94%    81%    66%
+  16     75     235      75     198    yes    86%   100%    89%    10%    32%
+  17     51     232      51     169    yes    64%    50%    99%    33%    -3%
+  18     44     162      44     219    yes    78%    50%    94%    67%    24%
+  19     37     140      37     185    yes    86%    50%    99%    62%     7%
+  20     56     220      56     170    yes    90%    50%    98%    69%    62%
+  21     48     163      48     220    yes    89%   100%    96%    81%    28%
+  22     52     169      52     391     no    78%   100%   100%    60%    57%
+  23     27     122      27      94    yes    90%     0%   100%    84%    22%
+  24     66     217      66     232    yes    96%    50%   100%    95%    65%
+  25     35     123      35     142    yes    86%    50%   100%    86%    22%
+  26     45     174      45     153    yes    90%    50%    96%    80%    63%
+  27     33     154      33     151    yes    84%     0%    87%    85%    55%
+  28     37     158      37     220    yes    96%   100%   100%    87%    72%
+  29     44     165      44     163    yes    94%   100%   100%    45%    39%
+  30     56     204      56     177    yes    89%    50%    97%    71%    80%
+
+Summary over 30 roads (mean +- standard error):
+  Total kills: naive finds / truth                              0.26 +- 0.01
+                                                                0.27   (median; quartiles 0.23-0.29)
+  Total kills: Vergeward / truth                                1.12 +- 0.06
+                                                                1.05   (median; quartiles 0.86-1.34)
+  Truth inside the 90% interval for the road total             90.00 +- 5.57%
+  Cells whose truth lies in their 90% interval                 85.07 +- 1.66%
+  Top-10% 1 km blocks recovered                                55.00 +- 6.04%
+  Persistence mean, estimate / truth                            1.05 +- 0.04
+  Searcher efficiency (driving), estimate / truth               0.99 +- 0.04
+  Vergeward plan, share of the best possible                   96.21 +- 0.96%
+  Plan optimal but blind to fence ends                         61.48 +- 5.52%
+  Plan optimal on raw finds (no correction)                    88.31 +- 1.50%
+  Hotspot practice (fence where most carcasses were found)     35.78 +- 5.80%
