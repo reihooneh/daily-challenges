@@ -152,7 +152,7 @@ function card_compare(    nm, lbl, i, sl, mx, y, w, cls) {
     print "</section>"
 }
 
-function card_frontier(    B, x, y, mx, bx, d, nm, i, sl, lbl, X, Y) {
+function card_frontier(    it, j, PXv, PYv, LY, B, x, y, mx, bx, d, nm, i, sl, lbl, X, Y) {
     print "<section id=\"c-frontier\" class=\"card\">"
     print "<h2>What each dollar buys</h2>"
     mx = max(FRONT[BU], 1); bx = max(BU * UNIT, 1)
@@ -163,9 +163,13 @@ function card_frontier(    B, x, y, mx, bx, d, nm, i, sl, lbl, X, Y) {
     for (B = 1; B <= BU; B++) { x = 40 + B / BU * 370; y = 220 - FRONT[B] / mx * 200; d = d sprintf(" H%.1f V%.1f", x, y) }
     printf "<path d=\"%s\" class=\"front\"/>\n", d
     lbl["vw"] = "VW"; lbl["blind"] = "end-blind"; lbl["raw"] = "raw"; lbl["hot"] = "hotspot"
+    # labels: start beside each point, then push apart so none overlap (13 px apart)
+    for (i = 1; i <= 4; i++) { sl = nm[i]; PXv[i] = 40 + plan_cost(sl) / bx * 370; PYv[i] = 220 - SM[sl] / mx * 200; LY[i] = PYv[i] + 4 }
+    for (it = 0; it < 20; it++) for (i = 1; i <= 4; i++) for (j = 1; j <= 4; j++)
+        if (i != j && abs(PXv[i] - PXv[j]) < 90 && abs(LY[i] - LY[j]) < 13) { if (LY[i] >= LY[j]) LY[i] += 1; else LY[i] -= 1 }
     for (i = 1; i <= 4; i++) {
-        sl = nm[i]; X = 40 + plan_cost(sl) / bx * 370; Y = 220 - SM[sl] / mx * 200
-        printf "<circle cx=\"%.1f\" cy=\"%.1f\" r=\"6\" class=\"%s\"/><text x=\"%.1f\" y=\"%.1f\" class=\"lab sm\" text-anchor=\"end\">%s</text>\n", X, Y, (sl == "vw" ? "p-vw" : "p-o"), X - 9, Y + 4, lbl[sl]
+        sl = nm[i]
+        printf "<circle cx=\"%.1f\" cy=\"%.1f\" r=\"6\" class=\"%s\"/><text x=\"%.1f\" y=\"%.1f\" class=\"lab sm\" text-anchor=\"end\">%s</text>\n", PXv[i], PYv[i], (sl == "vw" ? "p-vw" : "p-o"), PXv[i] - 9, LY[i], lbl[sl]
     }
     printf "<text x=\"40\" y=\"240\" class=\"tick\">$0</text><text x=\"410\" y=\"240\" class=\"tick\" text-anchor=\"end\">%s</text>\n", money(bx)
     printf "<text x=\"34\" y=\"16\" class=\"tick\" text-anchor=\"end\">%s</text><text x=\"34\" y=\"224\" class=\"tick\" text-anchor=\"end\">0</text>\n", f0(mx)
@@ -237,7 +241,7 @@ function card_method() {
     print "<div class=\"steps\">"
     print "<details><summary>1 &middot; Persistence and searchers</summary><p>Carcass trials are interval-censored, so persistence is a Weibull model fitted by maximum likelihood, with traffic speeding removal. Searcher trials give a logistic model of the chance of finding a carcass by method and verge cover.</p></details>"
     print "<details><summary>2 &middot; Exposure</summary><p>For each cell, the expected number found per animal killed per day sums, over every search, the chance a carcass that arrived in each earlier interval is still there and is found now, missed carcasses included. Closed form through the incomplete gamma function.</p></details>"
-    print "<details><summary>3 &middot; Kill rate</summary><p>Finds are Poisson with mean exposure &times; rate. The log rate is habitat, traffic and a random walk along the road. A Laplace approximation on a sparse arrowhead precision, integrated over the walk's smoothness, gives posterior draws of animals killed.</p></details>"
+    print "<details><summary>3 &middot; Kill rate</summary><p>Finds are Poisson with mean exposure &times; rate. The log rate is habitat, traffic and a random walk along the road. A Laplace approximation on a sparse arrowhead precision, integrated over the walk's smoothness, proposes draws; importance weights correct them to the exact posterior (effective sample size " sprintf("%.0f", 100 * ESS_SUM) "%).</p></details>"
     print "<details><summary>4 &middot; Fences</summary><p>Crossings follow from kills through the Hels&ndash;Buchwald traffic model. A fence's value counts the animals it turns back to its ends. An exact dynamic programme finds the best fences, end ties and new underpasses for every budget.</p></details>"
     print "<details><summary>5 &middot; Limits</summary><p>The plan is only as good as the field trials and the fence-end parameters, which should come from local studies. Animals may also be deterred by fences rather than redirected, and new underpasses take years to be used. Treat the plan as a ranked shortlist for an ecologist, not an order.</p></details>"
     print "</div></section>"

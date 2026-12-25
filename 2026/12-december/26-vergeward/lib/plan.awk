@@ -241,3 +241,18 @@ function run_regret(nd,    d, s, c, k, opt, i, a, r, sumr, n) {
     hsort(RELREG, n)
     REG_MEAN = sumr / n; REG_REL50 = quant(RELREG, n, 0.5); REG_REL90 = quant(RELREG, n, 0.9)
 }
+
+# Sensitivity to the least certain input, the share of turned-back animals that cross at fence
+# ends: for each assumed share, the chosen plan's value and the value of the plan re-optimised for
+# that share (posterior-mean kills).
+function run_sensitivity(    keep, i, c, k, v) {
+    keep = P["end_share"]; split("0 0.3 0.6 0.9", SENS_RHO, " "); NSENS = 4
+    for (c = 1; c <= NC; c++) k[c] = KM[c]
+    for (i = 1; i <= NSENS; i++) {
+        P["end_share"] = SENS_RHO[i]
+        prefix(k, 1)
+        SENS_CHOSEN[i] = plan_value("vw")
+        SENS_BEST[i] = dp_plan(BU, 0)
+    }
+    P["end_share"] = keep
+}

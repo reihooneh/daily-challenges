@@ -43,7 +43,7 @@ function gen_study(Lkm,    nh, c, km, seg, t, lv, x, u, i, j, h, hc, hw, ha, s, 
     TRUE_B[1] = 1.6; TRUE_B[2] = -1.5; TRUE_B[3] = -1.0
     # persistence trials
     split("1 2 3 4 6 8 11 15 21", chk, " "); nchk = 9
-    NPT = 40
+    NPT = (GEN_TRIALS > 0) ? GEN_TRIALS : 40
     for (i = 1; i <= NPT; i++) {
         PT_KM[i] = int(urand() * Lkm * 100) / 100
         sc = exp(TRUE_A0 + TRUE_A1 * traffic_z(C_T[km_cell(PT_KM[i])]))
@@ -137,7 +137,7 @@ function set_example_params() {
 
 # ---------- validation study ----------
 function validate(reps, Lkm, nsamp,    r, c, inn, cov, ncell, tt, slots, opt, vv, k, a, b, i, top, rk, est, nt, hit, m) {
-    printf "Validation: %d synthetic roads of %g km, %d posterior draws each. Truth known; nothing tuned on it.\n\n", reps, Lkm, nsamp
+    printf "Validation: %d synthetic roads of %g km, %d persistence trials, %d posterior draws each. Truth known; nothing tuned on it.\n\n", reps, Lkm, (GEN_TRIALS > 0 ? GEN_TRIALS : 40), nsamp
     printf "%4s %6s %7s %7s %7s %6s %6s %6s %6s %6s %6s\n", "rep", "found", "true/y", "naive", "model", "inCI", "cell90", "top10", "vw%", "blind%", "hot%"
     for (r = 1; r <= reps; r++) {
         study_defaults(); set_example_params()
@@ -180,7 +180,11 @@ function vline(lbl, a, n, mult, unit,    i, m, s2, se) {
     printf "  %-58s %7.2f +- %.2f%s\n", lbl, m * mult, se * mult, unit
     VL[lbl] = m * mult; VLSE[lbl] = se * mult
 }
-function vsum(lbl, a, b, n,    i, r) { for (i = 1; i <= n; i++) r[i] = a[i] / b[i]; vline(lbl, r, n, 1, "") }
+function vsum(lbl, a, b, n,    i, r) {
+    for (i = 1; i <= n; i++) r[i] = a[i] / b[i]
+    vline(lbl, r, n, 1, "")
+    hsort(r, n); printf "  %-58s %7.2f   (median; quartiles %.2f-%.2f)\n", "", quant(r, n, 0.5), quant(r, n, 0.25), quant(r, n, 0.75)
+}
 
 function top_recall(    per, nb, bt, be, i, c, b, ord1, ord2, k, hit, j, t) {
     per = int(1000 / P["cell_m"] + 0.5); nb = int(NC / per)

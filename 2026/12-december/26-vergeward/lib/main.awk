@@ -14,6 +14,7 @@ BEGIN {
     if (cmd == "simulate") {
         reps = (ENVIRON["VW_REPS"] == "") ? 20 : int_in(ENVIRON["VW_REPS"], 1, 500, "reps")
         L = (ENVIRON["VW_KM"] == "") ? 20 : num_in(ENVIRON["VW_KM"], 6, 60, "km")
+        GEN_TRIALS = (ENVIRON["VW_TRIALS"] == "") ? 40 : int_in(ENVIRON["VW_TRIALS"], 5, 2000, "trials")
         validate(reps, L, nsamp); exit 0
     }
     if (cmd == "selftest") { exit selftest() }
@@ -85,7 +86,7 @@ function show_searcher(    m, cv, i) {
 
 function show_rates(    per, b, c, nb, sm, s05, s95, ny, nv, mx, hab, tr, i, ex, nshow, km0) {
     show_persist(); print ""; show_searcher(); print ""
-    printf "Animals killed per year (posterior from %d draws; tau mode %.3g)\n", NS, TAU_MODE
+    printf "Animals killed per year (posterior from %d draws; tau mode %.3g; Laplace proposal kept %.0f%% effective sample size)\n", NS, TAU_MODE, 100 * ESS_SUM
     printf "  Whole road: %.0f (90%% interval %.0f-%.0f); carcasses found would suggest %.0f per year\n", TOTM, TOT05, TOT95, NAIVE_TOT
     printf "  so roughly %.1f animals die for each one found.\n", (NAIVE_TOT > 0) ? TOTM / NAIVE_TOT : 0
     printf "  Regression (posterior means): habitat %+.2f, log traffic %+.2f, curvature %+.2f\n", bmean(2), bmean(3), bmean(4)
@@ -129,6 +130,12 @@ function show_plan(    i, sl, B, step, nm, lbl, a, b) {
         sl = nm[i]
         printf "  %-52s %8.1f %14.1f %8.1f %10s\n", lbl[sl], plan_km(sl), SM[sl], S05[sl], (sl == "vw" ? "-" : sprintf("%.0f%%", 100 * prob_better("vw", sl)))
     }
+    print ""
+    run_sensitivity()
+    print "  If the end share is not what you assumed (animals saved per year):"
+    printf "  %-34s", "share crossing at fence ends"; for (i = 1; i <= NSENS; i++) printf " %8s", SENS_RHO[i]; print ""
+    printf "  %-34s", "this plan"; for (i = 1; i <= NSENS; i++) printf " %8.1f", SENS_CHOSEN[i]; print ""
+    printf "  %-34s", "best plan for that share"; for (i = 1; i <= NSENS; i++) printf " %8.1f", SENS_BEST[i]; print ""
     print ""
     print "  Cost-benefit frontier (exact optimum for every budget; animals saved per year):"
     step = int(BU / 12); if (step < 1) step = 1

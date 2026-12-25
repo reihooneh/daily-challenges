@@ -38,6 +38,7 @@ Options
   --budget DOLLARS  override the study's budget
   --reps N          simulate: number of roads (default 20)
   --km X            generate/simulate: road length in km (default 20)
+  --trials N        simulate: persistence trials per road (default 40)
   -o FILE           report: output path (.html)
   -h, --help        this help;  --version
 EOF
@@ -117,7 +118,7 @@ case "$cmd" in
     *) die "unknown command: ${cmd:0:30} (try --help)" ;;
 esac
 
-file="" out="" seed="7" samples="" draws="" budget="" reps="" km=""
+file="" out="" seed="7" samples="" draws="" budget="" reps="" km="" trials=""
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --seed) need is_uint "$#" "${2:-}" "--seed needs a whole number"; seed="$2"; shift 2 ;;
@@ -125,6 +126,7 @@ while [[ $# -gt 0 ]]; do
         --draws) need is_uint "$#" "${2:-}" "--draws needs a whole number"; draws="$2"; shift 2 ;;
         --reps) need is_uint "$#" "${2:-}" "--reps needs a whole number"; reps="$2"; shift 2 ;;
         --budget) need is_num "$#" "${2:-}" "--budget needs a number of dollars"; budget="$2"; shift 2 ;;
+        --trials) need is_uint "$#" "${2:-}" "--trials needs a whole number"; trials="$2"; shift 2 ;;
         --km) need is_num "$#" "${2:-}" "--km needs a number"; km="$2"; shift 2 ;;
         -o) [[ $# -ge 2 ]] || die "-o needs a file name"; out="$2"; shift 2 ;;
         --) shift; [[ $# -eq 1 ]] || die "expected one study file after --"; file="$1"; shift ;;
@@ -134,7 +136,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 export VW_CMD="$cmd" VW_SEED="$seed" VW_SAMPLES="$samples" VW_DRAWS="$draws" VW_BUDGET="$budget" \
-       VW_REPS="$reps" VW_KM="$km" VW_FILE="" VW_FONTDIR="$root/assets/fonts"
+       VW_REPS="$reps" VW_KM="$km" VW_TRIALS="$trials" VW_FILE="" VW_FONTDIR="$root/assets/fonts"
 
 case "$cmd" in
     generate|simulate|selftest)
