@@ -1,0 +1,277 @@
+# Vergeward study file: synthetic road, invented for testing (not a real place).
+[study]
+name = Ridge Creek Road (synthetic)
+species = koala
+cell_m = 100
+night_share = 0.2
+kill_width_m = 3.0
+animal_speed_ms = 0.6
+fence_effect = 0.9
+end_share = 0.6
+end_reach_m = 400
+anchor_funnel = 0.8
+fence_cost_per_km = 120000
+end_cost = 15000
+underpass_cost = 250000
+budget = 1500000
+budget_step = 25000
+max_fence_km = 4
+
+[segments]   # from_km to_km traffic_vpd speed_kmh habitat cover
+0.0 1.2 1938 80 0.51 0.63
+1.2 2.0 8621 100 0.00 0.19
+2.0 3.0 781 80 0.21 0.70
+3.0 4.4 5121 100 0.46 0.38
+4.4 5.1 17639 100 1.00 0.50
+5.1 6.8 885 60 0.83 0.42
+6.8 8.3 1967 60 1.00 0.43
+8.3 9.7 1989 80 0.37 0.73
+9.7 11.1 2146 60 0.00 0.27
+11.1 13.1 8204 100 0.00 0.34
+13.1 14.5 9273 100 0.11 0.41
+14.5 16.2 1979 80 0.00 0.34
+16.2 17.9 826 80 0.00 0.46
+17.9 20.0 849 80 0.39 0.63
+
+[structures] # km type
+12.4 culvert
+16.3 culvert
+3.7 culvert
+1.0 bridge
+8.5 culvert
+
+[persistence] # km placed_day last_seen_day first_gone_day (- = still there at the last check)
+11.01 17 32 38
+1.27 24 28 30
+3.55 31 31 32
+10.33 38 38 39
+16.88 45 46 47
+9.05 52 52 53
+16.82 59 59 60
+5.46 66 66 67
+5.18 73 73 74
+9.45 80 88 91
+8.87 87 89 90
+1.77 94 94 95
+1.95 101 101 102
+14.46 108 109 110
+3.77 115 115 116
+8.27 122 122 123
+5.59 129 137 140
+1.19 136 147 151
+12.09 143 143 144
+6.09 150 153 154
+8.61 157 168 172
+9.74 164 165 166
+6.52 171 171 172
+5.23 178 181 182
+6.33 185 188 189
+11.90 192 193 194
+2.03 199 199 200
+11.22 206 208 209
+1.14 213 214 215
+5.48 220 224 226
+17.49 227 227 228
+5.31 234 235 236
+8.21 241 241 242
+19.72 248 250 251
+15.90 255 259 261
+19.55 262 264 265
+18.60 269 271 272
+0.55 276 284 287
+15.44 283 304 -
+12.84 290 290 291
+
+[searcher]   # km method found
+19.54 drive 0
+9.73 walk 1
+6.73 drive 0
+13.43 walk 0
+5.68 drive 0
+5.50 walk 1
+16.13 drive 0
+0.17 walk 1
+2.26 drive 1
+15.72 walk 1
+17.20 drive 1
+7.08 walk 1
+6.37 drive 0
+12.01 walk 1
+1.08 drive 0
+8.35 walk 1
+3.60 drive 1
+2.91 walk 0
+9.13 drive 1
+10.12 walk 0
+9.24 drive 0
+17.46 walk 1
+8.85 drive 0
+11.67 walk 0
+18.00 drive 0
+10.51 walk 1
+9.46 drive 0
+3.09 walk 0
+9.79 drive 1
+13.26 walk 1
+5.22 drive 1
+12.98 walk 1
+12.43 drive 1
+10.31 walk 0
+18.40 drive 0
+10.53 walk 1
+2.25 drive 1
+4.12 walk 1
+3.62 drive 0
+17.37 walk 1
+16.07 drive 0
+10.20 walk 1
+4.37 drive 0
+7.25 walk 1
+7.79 drive 0
+4.11 walk 1
+3.74 drive 0
+3.27 walk 1
+1.13 drive 0
+2.73 walk 1
+15.23 drive 0
+0.16 walk 1
+8.50 drive 1
+5.97 walk 1
+13.05 drive 1
+14.85 walk 1
+12.27 drive 1
+1.00 walk 0
+2.86 drive 1
+18.20 walk 0
+12.19 drive 0
+12.92 walk 1
+1.45 drive 0
+19.41 walk 1
+10.50 drive 1
+1.25 walk 1
+17.41 drive 0
+12.05 walk 1
+11.62 drive 0
+14.51 walk 1
+
+[surveys]    # day from_km to_km method
+0 0.0 20.0 drive
+3 0.0 3.0 walk
+3 17.0 20.0 walk
+7 0.0 20.0 drive
+14 0.0 20.0 drive
+21 0.0 20.0 drive
+28 0.0 20.0 drive
+31 0.0 3.0 walk
+31 17.0 20.0 walk
+35 0.0 20.0 drive
+42 0.0 20.0 drive
+49 0.0 20.0 drive
+56 0.0 20.0 drive
+59 0.0 3.0 walk
+59 17.0 20.0 walk
+63 0.0 20.0 drive
+70 0.0 20.0 drive
+77 0.0 20.0 drive
+84 0.0 20.0 drive
+87 0.0 3.0 walk
+87 17.0 20.0 walk
+91 0.0 20.0 drive
+98 0.0 20.0 drive
+105 0.0 20.0 drive
+112 0.0 20.0 drive
+115 0.0 3.0 walk
+115 17.0 20.0 walk
+119 0.0 20.0 drive
+126 0.0 20.0 drive
+133 0.0 20.0 drive
+140 0.0 20.0 drive
+143 0.0 3.0 walk
+143 17.0 20.0 walk
+147 0.0 20.0 drive
+154 0.0 20.0 drive
+161 0.0 20.0 drive
+168 0.0 20.0 drive
+171 0.0 3.0 walk
+171 17.0 20.0 walk
+175 0.0 20.0 drive
+182 0.0 20.0 drive
+189 0.0 20.0 drive
+196 0.0 20.0 drive
+199 0.0 3.0 walk
+199 17.0 20.0 walk
+203 0.0 20.0 drive
+210 0.0 20.0 drive
+217 0.0 20.0 drive
+224 0.0 20.0 drive
+227 0.0 3.0 walk
+227 17.0 20.0 walk
+231 0.0 20.0 drive
+238 0.0 20.0 drive
+245 0.0 20.0 drive
+252 0.0 20.0 drive
+255 0.0 3.0 walk
+255 17.0 20.0 walk
+259 0.0 20.0 drive
+266 0.0 20.0 drive
+273 0.0 20.0 drive
+280 0.0 20.0 drive
+283 0.0 3.0 walk
+283 17.0 20.0 walk
+287 0.0 20.0 drive
+294 0.0 20.0 drive
+301 0.0 20.0 drive
+308 0.0 20.0 drive
+311 0.0 3.0 walk
+311 17.0 20.0 walk
+315 0.0 20.0 drive
+322 0.0 20.0 drive
+329 0.0 20.0 drive
+336 0.0 20.0 drive
+339 0.0 3.0 walk
+339 17.0 20.0 walk
+343 0.0 20.0 drive
+350 0.0 20.0 drive
+357 0.0 20.0 drive
+364 0.0 20.0 drive
+
+[carcasses]  # day km
+7 0.96
+21 14.95
+28 6.91
+35 7.84
+35 13.41
+56 3.28
+59 0.96
+63 0.84
+63 7.89
+98 6.76
+105 19.58
+119 12.92
+133 2.99
+133 8.62
+147 5.17
+168 0.91
+168 14.84
+175 0.90
+175 7.11
+189 4.12
+203 4.69
+203 16.91
+210 3.37
+210 12.47
+224 0.84
+231 7.98
+238 0.95
+245 4.52
+255 18.11
+301 14.24
+301 18.61
+308 15.78
+311 0.65
+322 3.19
+329 4.36
+357 3.27
+357 5.33
+357 8.03
+357 14.09

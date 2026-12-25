@@ -1,0 +1,169 @@
+#!/usr/bin/env bash
+# Vergeward: where to fence a road so fewer animals die, from carcass surveys.
+# This wrapper checks every argument and path, then hands the work to awk.
+set -euo pipefail
+IFS=$'\n\t'
+umask 077
+
+VERSION="1.0.0"
+MAX_BYTES=$((5 * 1024 * 1024))
+TIME_LIMIT=900
+
+here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+root="$(dirname -- "$here")"
+lib="$root/lib"
+
+usage() {
+    cat <<'EOF'
+Usage: vergeward COMMAND [options] [STUDY_FILE]
+
+Commands
+  check FILE        validate a study file and summarise it
+  persist FILE      carcass persistence model (Weibull, interval-censored)
+  searcher FILE     searcher efficiency model (logistic)
+  rates FILE        animals killed per year along the road, with 90% intervals
+  plan FILE         optimal fences for the budget, frontier and baselines
+  robust FILE       regret and stability of the plan over posterior draws
+  summary FILE      rates, plan and robustness together
+  report FILE -o OUT.html   one self-contained HTML report
+  generate          print a synthetic study file (truth known) to stdout
+  simulate          validation study on synthetic roads
+  selftest          checks against closed forms and brute force
+  bench FILE        timings of each stage
+
+Options
+  --seed N          random seed (default 7)
+  --samples N       posterior draws, 50-4000 (default 400)
+  --draws N         re-optimised draws for robust/report, 2-400 (default 24)
+  --budget DOLLARS  override the study's budget
+  --reps N          simulate: number of roads (default 20)
+  --km X            generate/simulate: road length in km (default 20)
+  -o FILE           report: output path (.html)
+  -h, --help        this help;  --version
+EOF
+}
+
+die() { printf 'vergeward: error: %s\n' "$1" >&2; exit 2; }
+
+# need CHECK ARGC VALUE MESSAGE: an option's value must exist and pass CHECK.
+need() {
+    if [[ "$2" -lt 2 ]] || ! "$1" "$3"; then die "$4"; fi
+}
+
+is_uint() { [[ "$1" =~ ^[0-9]{1,10}$ ]]; }
+is_num() { [[ "$1" =~ ^[0-9]{1,10}(\.[0-9]{1,6})?$ ]]; }
+
+# A study file must be a regular file (not a link, device or directory) of at most 5 MB.
+check_input() {
+    local f="$1"
+    [[ -n "$f" ]] || die "no study file given"
+    [[ "$f" != -* ]] || die "file names may not start with '-'"
+    [[ "$f" != *$'\n'* ]] || die "file names may not contain newlines"
+    [[ ! -L "$f" ]] || die "refusing a symbolic link: $f"
+    [[ -f "$f" ]] || die "not a regular file: $f"
+    [[ -r "$f" ]] || die "cannot read: $f"
+    local size
+    size=$(wc -c < "$f")
+    (( size <= MAX_BYTES )) || die "study file is larger than 5 MB"
+    local text
+    text=$(LC_ALL=C tr -d '\000' < "$f" | wc -c)
+    (( text == size )) || die "study file contains binary data (NUL bytes)"
+}
+
+check_output() {
+    local o="$1" d
+    [[ -n "$o" ]] || die "report needs -o OUT.html"
+    [[ "$o" != -* ]] || die "output names may not start with '-'"
+    [[ "$o" == *.html ]] || die "the report file name must end in .html"
+    [[ "$o" != *$'\n'* ]] || die "output names may not contain newlines"
+    [[ ! -L "$o" ]] || die "refusing to write through a symbolic link: $o"
+    [[ ! -e "$o" || -f "$o" ]] || die "output exists and is not a regular file: $o"
+    d="$(dirname -- "$o")"
+    [[ -d "$d" && -w "$d" ]] || die "output folder does not exist or is not writable: $d"
+}
+
+run_awk() {
+    local t=()
+    command -v timeout >/dev/null 2>&1 && t=(timeout "$TIME_LIMIT")
+    "${t[@]}" awk -f "$lib/common.awk" -f "$lib/input.awk" -f "$lib/linalg.awk" -f "$lib/fits.awk" \
+        -f "$lib/model.awk" -f "$lib/plan.awk" -f "$lib/simulate.awk" -f "$lib/selftest.awk" \
+        -f "$lib/report.awk" -f "$lib/main.awk"
+}
+
+# The stylesheet: the three embedded fonts (SIL Open Font License) and assets/report.css.
+build_style() {
+    local f fam wt
+    for f in archivo-black-latin-400-normal:Archivo\ Black:400 space-mono-latin-400-normal:Space\ Mono:400 space-mono-latin-700-normal:Space\ Mono:700; do
+        IFS=: read -r file_ fam wt <<< "$f"
+        [[ -f "$root/assets/fonts/$file_.woff2" ]] || die "missing font $file_"
+        printf '@font-face{font-family:"%s";font-weight:%s;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format("woff2")}\n' \
+            "$fam" "$wt" "$(base64 -w0 < "$root/assets/fonts/$file_.woff2")"
+    done
+    cat -- "$root/assets/report.css"
+}
+
+# SHA-256 of stdin, base64 (for the CSP style-src hash).
+sha256_b64() {
+    if command -v openssl >/dev/null 2>&1; then openssl dgst -sha256 -binary | base64
+    else sha256sum | cut -d' ' -f1 | xxd -r -p | base64; fi
+}
+
+[[ $# -ge 1 ]] || { usage; exit 2; }
+cmd="$1"; shift
+case "$cmd" in
+    -h|--help|help) usage; exit 0 ;;
+    --version) echo "vergeward $VERSION"; exit 0 ;;
+    check|persist|searcher|rates|plan|robust|summary|report|generate|simulate|selftest|bench) ;;
+    *) die "unknown command: ${cmd:0:30} (try --help)" ;;
+esac
+
+file="" out="" seed="7" samples="" draws="" budget="" reps="" km=""
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --seed) need is_uint "$#" "${2:-}" "--seed needs a whole number"; seed="$2"; shift 2 ;;
+        --samples) need is_uint "$#" "${2:-}" "--samples needs a whole number"; samples="$2"; shift 2 ;;
+        --draws) need is_uint "$#" "${2:-}" "--draws needs a whole number"; draws="$2"; shift 2 ;;
+        --reps) need is_uint "$#" "${2:-}" "--reps needs a whole number"; reps="$2"; shift 2 ;;
+        --budget) need is_num "$#" "${2:-}" "--budget needs a number of dollars"; budget="$2"; shift 2 ;;
+        --km) need is_num "$#" "${2:-}" "--km needs a number"; km="$2"; shift 2 ;;
+        -o) [[ $# -ge 2 ]] || die "-o needs a file name"; out="$2"; shift 2 ;;
+        --) shift; [[ $# -eq 1 ]] || die "expected one study file after --"; file="$1"; shift ;;
+        -*) die "unknown option: ${1:0:30}" ;;
+        *) [[ -z "$file" ]] || die "only one study file may be given"; file="$1"; shift ;;
+    esac
+done
+
+export VW_CMD="$cmd" VW_SEED="$seed" VW_SAMPLES="$samples" VW_DRAWS="$draws" VW_BUDGET="$budget" \
+       VW_REPS="$reps" VW_KM="$km" VW_FILE="" VW_FONTDIR="$root/assets/fonts"
+
+case "$cmd" in
+    generate|simulate|selftest)
+        [[ -z "$file" ]] || die "$cmd takes no study file"
+        run_awk ;;
+    bench)
+        check_input "$file"; export VW_FILE="$file"
+        for c in check persist searcher rates plan robust; do
+            VW_CMD="$c"
+            s=$(date +%s%N); run_awk > /dev/null; e=$(date +%s%N)
+            printf '  %-9s %8.2f s  (cumulative: every command refits from the file)\n' "$c" "$(( (e - s) / 1000000 ))e-3"
+        done ;;
+    report)
+        check_input "$file"; check_output "$out"; export VW_FILE="$file"
+        build_dir="$(mktemp -d)"
+        trap 'rm -rf -- "$build_dir"' EXIT
+        run_awk > "$build_dir/page.html"
+        build_style > "$build_dir/style.css"
+        hash="$(sha256_b64 < "$build_dir/style.css")"
+        [[ "$hash" =~ ^[A-Za-z0-9+/=]{44}$ ]] || die "could not hash the stylesheet"
+        awk -v css="$build_dir/style.css" -v h="$hash" '
+            /^<!--VW-STYLE-->$/ { printf "<style>"; while ((getline l < css) > 0) printf "%s\n", l; print "</style>"; next }
+            { gsub(/VW_CSP_HASH/, h); print }' "$build_dir/page.html" > "$build_dir/out.html"
+        tmp="$(mktemp -- "$(dirname -- "$out")/.vergeward.XXXXXX")"
+        cp -- "$build_dir/out.html" "$tmp"
+        chmod 644 -- "$tmp"
+        mv -f -- "$tmp" "$out"
+        printf 'Wrote %s\n' "$out" ;;
+    *)
+        check_input "$file"; export VW_FILE="$file"
+        run_awk ;;
+esac
