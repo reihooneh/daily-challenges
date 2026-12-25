@@ -1,0 +1,6 @@
+# generated reports and scratch output
+*.html
+!docs/*.html
+/out/
+*.tmp
+.vergeward.*
