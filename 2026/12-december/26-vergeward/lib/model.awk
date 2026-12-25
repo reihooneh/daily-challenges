@@ -132,7 +132,7 @@ function laplace(x, tau, E, LD, LO, LB, LC,    it, TD, TO, TB, TC, g, d, xn, f, 
 # ---------- the full fit ----------
 # Uses E (exposure at the fitted trial parameters). Fills the tau grid (TG_*), the posterior
 # draws KS[s, c] (animals killed per year in cell c, draw s), and per-cell summaries.
-function fit_rates(nsamp, ndraw_exp,    g, th, tau, x, LD, LO, LB, LC, lml, lp, lam, mxw, sw, i, c, s, cnt, z, v, eta, j, d, bd, pd, Ed, pr, sorted, acc, n, best) {
+function fit_rates(nsamp, ndraw_exp,    xs, M, m, mxl, ww, f0, uj, u0, acc2, g, th, tau, x, LD, LO, LB, LC, lml, lp, lam, mxw, sw, i, c, s, cnt, z, v, eta, j, d, bd, pd, Ed, pr, sorted, acc, n, best) {
     set_design()
     for (i = 1; i <= NC + NP; i++) x[i] = 0
     x[NC + 1] = (NY > 0) ? log(NY / max(sum_arr(E, NC), 1e-9)) : -8
@@ -159,7 +159,7 @@ function fit_rates(nsamp, ndraw_exp,    g, th, tau, x, LD, LO, LB, LC, lml, lp, 
         for (c = 1; c <= NC; c++) EXR[d, c] = (Ed[c] > 0 && E[c] > 0) ? E[c] / Ed[c] : 1
     }
     # posterior draws: allocate draws to grid points by their weights (systematic), then sample
-    NS = nsamp; s = 0; acc = 0; z = urand() / NS
+    NS = nsamp; s = 0; acc = 0; z = urand() / NS; ESS_SUM = 0
     for (g = 1; g <= NG; g++) {
         acc += TG_W[g]; cnt = 0
         while (z < acc && s + cnt < NS) { cnt++; z += 1 / NS }
@@ -167,17 +167,36 @@ function fit_rates(nsamp, ndraw_exp,    g, th, tau, x, LD, LO, LB, LC, lml, lp, 
         if (cnt <= 0) continue
         for (i = 1; i <= NC + NP; i++) x[i] = TG_X[g, i]
         laplace(x, exp(TG_TH[g]), E, LD, LO, LB, LC)
-        for (j = 1; j <= cnt; j++) {
-            s++
-            for (i = 1; i <= NC + NP; i++) v[i] = rnorm()
+        # Laplace proposal, corrected by importance sampling: draw M proposals x = mode + L^-T w,
+        # weight each by p(y, x | tau) / q(x) (log q = -w'w/2 + const), resample cnt of them.
+        tau = exp(TG_TH[g]); M = 4 * cnt; if (M < 40) M = 40
+        f0 = lp_obj(x, tau, E); mxl = -1e300
+        for (m = 1; m <= M; m++) {
+            ww = 0
+            for (i = 1; i <= NC + NP; i++) { v[i] = rnorm(); ww += v[i] * v[i] }
             abwd(NC, NP, LD, LO, LB, LC, v, v)
+            for (i = 1; i <= NC + NP; i++) { xs[i] = x[i] + v[i]; PX[m, i] = xs[i] }
+            LW[m] = lp_obj(xs, tau, E) - f0 + 0.5 * ww
+            if (LW[m] > mxl) mxl = LW[m]
+        }
+        sw = 0; sw2 = 0
+        for (m = 1; m <= M; m++) { LW[m] = exp(LW[m] - mxl); sw += LW[m] }
+        for (m = 1; m <= M; m++) { LW[m] /= sw; sw2 += LW[m] * LW[m] }
+        ESS_SUM += TG_W[g] * (1 / sw2) / M
+        # systematic resampling
+        u0 = urand() / cnt; acc2 = 0; m = 0
+        for (j = 1; j <= cnt; j++) {
+            uj = u0 + (j - 1) / cnt
+            while (acc2 < uj && m < M) { m++; acc2 += LW[m] }
+            if (m < 1) m = 1
+            s++
             d = ((s - 1) % max(NEXD, 1)) + 1
-            for (i = 1; i <= NP; i++) BS[s, i] = x[NC + i] + v[NC + i]
+            for (i = 1; i <= NP; i++) BS[s, i] = PX[m, NC + i]
             for (c = 1; c <= NC; c++) {
-                eta = x[c] + v[c]; for (i = 1; i <= NP; i++) eta += XC[c, i] * BS[s, i]
+                eta = PX[m, c]; for (i = 1; i <= NP; i++) eta += XC[c, i] * BS[s, i]
                 KS[s, c] = 365 * exp(min(eta, 40)) * (NEXD > 0 ? EXR[d, c] : 1)
             }
-            TS[s] = exp(TG_TH[g])
+            TS[s] = tau
         }
     }
     summarise_rates()

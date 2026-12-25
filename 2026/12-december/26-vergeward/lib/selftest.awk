@@ -100,7 +100,7 @@ function st_logistic(    i, nd, fd, nw, fw, ld, lw) {
         if (ST_DR[NST]) { nd++; fd += ST_F[NST] } else { nw++; fw += ST_F[NST] }
     }
     # cover is all zero, so its coefficient is held by the ridge at 0 and does not matter
-    fit_searcher()
+    SPRIOR = "1e-8 1e-8 0.01"; fit_searcher(); SPRIOR = ""
     ld = log(fd / (nd - fd)); lw = log(fw / (nw - fw))
     ok("logistic IRLS = logit of group proportions", abs(SB[1] - lw) < 0.02 && abs(SB[1] + SB[2] - ld) < 0.02, sprintf("walk %.3f vs %.3f, drive %.3f vs %.3f", SB[1], lw, SB[1] + SB[2], ld))
 }

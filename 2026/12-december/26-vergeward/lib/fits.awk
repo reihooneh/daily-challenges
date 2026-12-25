@@ -30,8 +30,12 @@ function pers_ll(lk, a0, a1,    k, i, s, A, B, ll, z) {
     return ll
 }
 
+# Objective: minus log-likelihood, plus a weakly informative N(0, 1) prior on the traffic slope a1
+# (a change of e-fold in persistence per sd of log traffic is already a large effect). With 30-60
+# trials the slope is poorly identified, and an unpenalised wild slope inflates kills on busy
+# stretches through 1/exposure (a Jensen effect the validation study exposed).
 function pobj(x, which) {
-    if (which == "weib") return -pers_ll(x[1], x[2], x[3])
+    if (which == "weib") return -pers_ll(x[1], x[2], x[3]) + 0.5 * x[3] * x[3]
     if (which == "exp") return -pers_ll(0, x[1], x[2])
     if (which == "weib0") return -pers_ll(x[1], x[2], 0)
     return 1e100
@@ -134,13 +138,14 @@ function pers_mean_at(vpd) { return pers_scale_at(vpd) * exp(lgamma(1 + 1 / PK))
 
 # ---------- searcher efficiency ----------
 # Design: x1 = 1, x2 = driving survey, x3 = verge cover at the trial's km.
-function fit_searcher(    it, i, j, k, b, X, eta, mu, w, g, H, step, ll, llnew, Hn, bn, t, ok, half) {
+function fit_searcher(    pr, it, i, j, k, b, X, eta, mu, w, g, H, step, ll, llnew, Hn, bn, t, ok, half) {
     if (NST < 10) die("at least 10 searcher-efficiency trials are needed, found " NST)
     for (i = 1; i <= NST; i++) { X[i, 1] = 1; X[i, 2] = ST_DR[i]; X[i, 3] = C_C[km_cell(ST_KM[i])] }
     b[1] = 0; b[2] = 0; b[3] = 0
     ll = srch_ll(b, X)
     for (it = 1; it <= 100; it++) {
-        for (j = 1; j <= 3; j++) { g[j] = -0.01 * b[j]; for (k = 1; k <= 3; k++) H[j, k] = (j == k) * 0.01 }
+        split(SPRIOR == "" ? "0.01 0.16 1" : SPRIOR, pr, " ")
+        for (j = 1; j <= 3; j++) { g[j] = -pr[j] * b[j]; for (k = 1; k <= 3; k++) H[j, k] = (j == k) * pr[j] }
         for (i = 1; i <= NST; i++) {
             eta = b[1] * X[i, 1] + b[2] * X[i, 2] + b[3] * X[i, 3]; mu = logistic(eta); w = mu * (1 - mu)
             for (j = 1; j <= 3; j++) {
@@ -165,15 +170,17 @@ function fit_searcher(    it, i, j, k, b, X, eta, mu, w, g, H, step, ll, llnew, 
     if (!dinv(H, SCOV, 3)) die("searcher-efficiency information matrix is singular")
 }
 
-# Log-likelihood with a weak N(0, 10^2) ridge so that perfect separation stays finite.
-function srch_ll(b, X,    i, eta, ll) {
+# Log-likelihood with priors: N(0, 10^2) on the intercept, N(0, 2.5^2) on driving and N(0, 1) on
+# verge cover (cover only spans part of [0, 1] in most trials, so its slope is weakly identified).
+function srch_ll(b, X,    i, eta, ll, pr) {
+    split(SPRIOR == "" ? "0.01 0.16 1" : SPRIOR, pr, " ")
     ll = 0
     for (i = 1; i <= NST; i++) {
         eta = b[1] * X[i, 1] + b[2] * X[i, 2] + b[3] * X[i, 3]
         ll += ST_F[i] ? -log1p_(sexp(-eta)) : -log1p_(sexp(eta))
         if (eta > 700 || eta < -700) ll -= 1e6
     }
-    return ll - 0.005 * (b[1] * b[1] + b[2] * b[2] + b[3] * b[3])
+    return ll - 0.5 * (pr[1] * b[1] * b[1] + pr[2] * b[2] * b[2] + pr[3] * b[3] * b[3])
 }
 
 function detect_p(drive, cover) { return logistic(SB[1] + SB[2] * drive + SB[3] * cover) }
